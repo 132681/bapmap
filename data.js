@@ -19,7 +19,7 @@ const STARTS=[
  {id:'jamsil',lat:37.5133,lng:127.1001,n:{en:'Jamsil Station',ja:'蚕室駅',zh:'蚕室站',ko:'잠실역'}}];
 window.MATGIL_DATA={
   sample:false,
-  kakaoJsKey:'fc07be87a1abb0df43781e4f77641618',
+  kakaoJsKey:'3c7fa8ea1f7ff5a06a26f4e669fb40de',
   stay:STARTS[0],
   landmarks:STARTS.slice(1),
   // 직접 아는 맛집을 여기에 추가하세요. 예)
