@@ -162,9 +162,9 @@ main{padding:16px max(5vw,16px) 80px}
 @media(max-width:600px){.brand b{font-size:32px}.panel{padding:16px 16px 0}.item{grid-template-columns:36px minmax(0,1fr)}.dist{grid-column:2;text-align:left}.dist b{display:inline;margin-right:6px}}
 @media(prefers-reduced-motion:no-preference){.panel{animation:up .22s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.4}}}
 </style>
-<script src="data.js?v=20261130-13"></script>
-<script src="stay.js?v=20261130-13"></script>
-<script src="web.js?v=20261130-13"></script>
+<script src="data.js?v=20261130-14"></script>
+<script src="stay.js?v=20261130-14"></script>
+<script src="web.js?v=20261130-14"></script>
 </head>
 <body>
 <header>
@@ -492,15 +492,18 @@ function renderQ(msg){
 function doSearch(text){
   text=String(text||'').trim().slice(0,80);if(!text)return;qText=text;
   if(!K||!K.maps.services){renderQ(T('neterr'));return}
-  const svc=K.maps.services,seq=++qBusy;let addrs=null,places=null;renderQ(T('loading'));
-  const done=()=>{if(seq!==qBusy||addrs==null||places==null)return;
-    const seen=new Set(addrs.map(a=>a.ko));qList=addrs.slice(0,3).concat(places.filter(p=>!seen.has(p.addr))).slice(0,15);
+  const svc=K.maps.services,seq=++qBusy;let addrs=null,places=null,wide=null;renderQ(T('loading'));
+  // 이름이 가장 잘 맞는 곳(전국) 몇 개 + 내 주변에서 찾은 곳
+  const done=()=>{if(seq!==qBusy||addrs==null||places==null||wide==null)return;
+    const seen=new Set(addrs.map(a=>a.ko)),key=p=>p.ko+'|'+p.addr,pl=[];
+    wide.slice(0,4).concat(places).forEach(p=>{if(!seen.has(p.addr)&&!seen.has(key(p))){seen.add(key(p));pl.push(p)}});
+    qList=addrs.slice(0,3).concat(pl).slice(0,15);
     if(qList.length)renderQ();else renderQ(T('qNone'))};
   try{new svc.Geocoder().addressSearch(text,(data,status)=>{
     addrs=status===svc.Status.OK?data.map(d=>{const ra=d.road_address,ja=d.address;return {dest:true,isAddr:true,ko:(ra&&ra.address_name)||d.address_name,jibun:ja&&ja.address_name&&ra?ja.address_name:'',lat:+d.y,lng:+d.x}}):[];done()})}catch(e){addrs=[];done()}
-  try{new svc.Places().keywordSearch(text,(data,status)=>{
-    places=status===svc.Status.OK?data.map(d=>({dest:true,live:true,ko:d.place_name,sub:d.category_name,addr:d.road_address_name||d.address_name,phone:d.phone,url:d.place_url,lat:+d.y,lng:+d.x})):[];done()},
-    {location:LL(start),size:15})}catch(e){places=[];done()}
+  const toP=d=>({dest:true,live:true,ko:d.place_name,sub:d.category_name,addr:d.road_address_name||d.address_name,phone:d.phone,url:d.place_url,lat:+d.y,lng:+d.x});
+  try{new svc.Places().keywordSearch(text,(data,status)=>{places=status===svc.Status.OK?data.map(toP):[];done()},{location:LL(start),size:15})}catch(e){places=[];done()}
+  try{new svc.Places().keywordSearch(text,(data,status)=>{wide=status===svc.Status.OK?data.map(toP):[];done()},{size:5})}catch(e){wide=[];done()}
 }
 function openDest(x){
   if(!x)return;stopWatch();const m=dist(start,x);

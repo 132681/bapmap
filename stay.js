@@ -42,10 +42,10 @@
     ['경북','Gyeongsangbuk-do'],['경상북','Gyeongsangbuk-do'],['경남','Gyeongsangnam-do'],['경상남','Gyeongsangnam-do']];
   var SUF = {'시':'si','군':'gun','구':'gu','읍':'eup','면':'myeon'}, ROAD = {'대로':'daero','로':'ro','길':'gil'};
   function enAddr(ko) {
-    var t = String(ko || '').replace(/\(.*?\)/g, ' ').trim().split(/\s+/).filter(Boolean);
+    var t = String(ko || '').replace(/\(.*?\)/g, ' ').replace(/\s지하\s+(\d)/, ' 지하$1').trim().split(/\s+/).filter(Boolean);
     if (!t.length) return '';
     var ri = -1;
-    for (var i = t.length - 2; i >= 0; i--) if (/(로|길)$/.test(t[i]) && /^\d+(-\d+)?$/.test(t[i + 1])) { ri = i; break; }
+    for (var i = t.length - 2; i >= 0; i--) if (/(로|길)$/.test(t[i]) && /^(지하)?\d+(-\d+)?$/.test(t[i + 1])) { ri = i; break; }
     if (ri < 0) return rr(t.join(' '));
     var m = t[ri].match(/^(.+?)(대로|로|길)(?:(\d+)(번길|길))?$/);
     if (!m) return rr(t.join(' '));
@@ -59,7 +59,7 @@
       parts.unshift(s ? rr(s[1]) + '-' + SUF[s[2]] : rr(w));
     }
     if (r1) parts.push(r1);
-    return t[ri + 1] + ' ' + road + (parts.length ? ', ' + parts.join(', ') : '');
+    return t[ri + 1].replace('지하', 'Jiha ') + ' ' + road + (parts.length ? ', ' + parts.join(', ') : '');
   }
 
   // ---------- 링크에 담기 / 꺼내기 (UTF-8 → base64url) ----------
