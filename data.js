@@ -21,6 +21,11 @@ window.MATGIL_DATA={
   sample:false,
   kakaoJsKey:'3c7fa8ea1f7ff5a06a26f4e669fb40de',
   stay:STARTS[0],
+  // 숙소 찾기 화면에 크게 표시 (택시 기사에게 보여주는 주소). 공개 사이트라 링크를 아는 사람은 누구나 볼 수 있어요
+  stayName:'Sh Stay',
+  stayAddr:'서울 송파구 위례성대로2길 49',
+  stayJibun:'방이동 102-15',
+  stayAddrEn:'49 Wiryeseong-daero 2-gil, Songpa-gu, Seoul',
   landmarks:STARTS.slice(1),
   // 직접 아는 맛집을 여기에 추가하세요. 예)
   // {id:'r1',ko:'골목칼국수',n:{en:'Alley Kalguksu',ja:'路地カルグクス',zh:'胡同刀切面'},cat:'noodle',lat:37.51,lng:127.11,h:'11:00–20:00',
