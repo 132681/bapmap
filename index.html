@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#f5f6f8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 /* BapMap(밥맵) 화면 — 안드로이드 WebView 와 일반 브라우저 모두에서 동작
    앱에서는 window.Android 브리지로 GPS · 한국어 음성 · 카카오 주변 검색을 사용
@@ -269,9 +269,9 @@ textarea.tin{min-height:190px;font-size:14px;line-height:1.5;resize:vertical}
 @media(max-width:600px){.panel{padding:16px 16px 0}.item{grid-template-columns:36px minmax(0,1fr)}.dist{grid-column:2;text-align:left}.dist b{display:inline;margin-right:6px}}
 @media(prefers-reduced-motion:no-preference){.panel{animation:up .22s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.4}}}
 </style>
-<script src="data.js?v=20261130-16"></script>
-<script src="stay.js?v=20261130-16"></script>
-<script src="web.js?v=20261130-16"></script>
+<script src="data.js?v=20261201-1"></script>
+<script src="stay.js?v=20261201-1"></script>
+<script src="web.js?v=20261201-1"></script>
 </head>
 <body>
 <header class="wrap">
@@ -345,6 +345,8 @@ Object.assign(L.en,{setStay:'Set your stay',setSub:'Type the address, or tap “
 Object.assign(L.ja,{setStay:'宿を設定',setSub:'住所を入力するか、宿にいるときは「今、宿にいます」をタップ。',stPh:'例）방이동 102-15 · Lotte World Tower',hereNow:'今、宿にいます',dragHint:'家のマークが入口に来るよう地図を動かしてください。',stName:'ゲストに表示する名前',saveStay:'ここを宿に設定',shareH:'ゲストに共有',shareSub:'このリンクを開いた人には、この場所が「家」として表示されます。予約したゲストにだけ送ってください。',share:'共有',copyLink:'リンクをコピー',copyMsg:'文面をコピー',qrH:'部屋に貼るQRコード',msgH:'ゲストへのメッセージ',changeStay:'宿を変更',shareStay:'ゲストに共有',hostSetup:'ホストの方へ：宿を設定してゲスト用リンクを作る'});
 Object.assign(L.zh,{setStay:'设置住处',setSub:'输入地址，或在住处时点“我现在在住处”。',stPh:'例如：방이동 102-15 · Lotte World Tower',hereNow:'我现在在住处',dragHint:'移动地图，让房子图标对准入口。',stName:'显示给客人的名称',saveStay:'设为我的住处',shareH:'分享给客人',shareSub:'打开此链接的人会把这里显示为“家”。请只发给已预订的客人。',share:'分享',copyLink:'复制链接',copyMsg:'复制消息',qrH:'贴在房间的二维码',msgH:'给客人的消息',changeStay:'更改住处',shareStay:'分享给客人',hostSetup:'房东？设置住处并生成客人链接'});
 Object.assign(L.ko,{setStay:'내 숙소 설정',setSub:'주소를 입력하거나, 숙소에 있다면 "지금 여기가 숙소"를 누르세요.',stPh:'예) 방이동 102-15, 위례성대로2길 49',hereNow:'지금 여기가 숙소',dragHint:'지도를 움직여 집 표시를 건물 입구에 맞추세요.',stName:'게스트에게 보일 이름',saveStay:'여기를 숙소로 저장',shareH:'게스트에게 공유',shareSub:'이 링크를 연 사람에게는 이곳이 "집"으로 표시돼요. 예약한 게스트에게만 보내세요.',share:'공유하기',copyLink:'링크 복사',copyMsg:'문구 복사',qrH:'방에 붙일 QR코드',msgH:'게스트 안내 문구',changeStay:'숙소 바꾸기',shareStay:'게스트에게 공유',hostSetup:'호스트이신가요? 숙소를 설정하고 게스트용 링크 만들기'});
+Object.assign(L.en,{wxOpen:'In WeChat, tap ··· (top right) → Open in Browser.'});Object.assign(L.ja,{wxOpen:'WeChatでは右上の「···」→「ブラウザで開く」を選んでください。'});
+Object.assign(L.zh,{wxOpen:'在微信里请点右上角「···」→「在浏览器打开」。'});Object.assign(L.ko,{wxOpen:'위챗에서는 오른쪽 위 「···」 → 「브라우저로 열기」를 누르세요.'});
 const LANGINFO={en:['English','English'],ja:['日本語','Japanese'],zh:['简体中文','Chinese (Simplified)'],ko:['한국어','Korean']};
 const LANGSOON=['繁體中文','ไทย','Tiếng Việt','Español','Français'];
 const PH_GO=[
@@ -398,6 +400,9 @@ const STARTS=(APP?[GPS]:[]).concat([D.stay],D.landmarks);
 const CURATED_FOOD_M=3000,CURATED_SIGHT_M=5000,FOOD_R=1000,SIGHT_R=3000;
 
 let lang='en';try{lang=localStorage.getItem('mg-lang')||''}catch(e){}
+// 링크에 &l=zh 처럼 언어가 있으면 그 언어로 바로 시작 (언어 고르기 화면 건너뜀)
+let LINKLANG='';try{LINKLANG=(new URLSearchParams(location.search).get('l')||'').slice(0,2)}catch(e){}
+if(LINKLANG&&L[LINKLANG]&&!lang){lang=LINKLANG;try{localStorage.setItem('mg-lang',lang)}catch(e){}} // 게스트가 직접 고른 언어가 있으면 그쪽을 존중
 const FIRST=!lang; // 처음 연 게스트: 언어 고르기 화면부터
 if(!L[lang]){const n=(navigator.language||'en').slice(0,2);lang=L[n]?n:'en'}
 let start=APP?D.stay:STARTS[0],sel=APP?'gps':start.id,tab='food',view='home',cat='all',cur=null,curRows=[];
@@ -458,7 +463,7 @@ function liveEl(){return document.querySelector('.slip.on .live')||document.quer
 let speakingBtn=null,slowSay=false,bigSay=false;
 function speakDone(){if(speakingBtn)speakingBtn.classList.remove('now');speakingBtn=null;const l=liveEl();if(l&&l.dataset.s==='1'){l.textContent='';l.dataset.s=''}}
 function noSound(silent){const l=liveEl();if(!l)return;l.dataset.s='';const inApp=APP&&NB.inApp&&NB.inApp();
-  l.innerHTML=esc(T(silent?'silent':'nosound'))+(APP&&NB.installKoreanVoice?` <button data-install>${esc(T('install'))}</button>`:'')+(inApp?` <a class="extlink" href="${esc(NB.externalUrl())}">${esc(T('openBrowser'))}</a>`:'')}
+  l.innerHTML=esc(T(silent?'silent':'nosound'))+(APP&&NB.installKoreanVoice?` <button data-install>${esc(T('install'))}</button>`:'')+(inApp?(/MicroMessenger/i.test(navigator.userAgent)?` <b>${esc(T('wxOpen'))}</b>`:` <a class="extlink" href="${esc(NB.externalUrl())}">${esc(T('openBrowser'))}</a>`):'')}
 function speak(text,btn){
   speakDone();speakingBtn=btn;if(btn)btn.classList.add('now');
   const l=liveEl();if(l){l.textContent=T('speaking');l.dataset.s='1'}

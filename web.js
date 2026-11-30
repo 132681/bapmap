@@ -133,7 +133,7 @@
       } catch (e) { return false; }
     },
     /** 카카오톡 등 앱 안 브라우저인지 (음성·위치가 막히는 경우가 많음) */
-    inApp: function () { return /KAKAOTALK|Instagram|FBAN|FBAV|NAVER\(inapp|Line\//i.test(navigator.userAgent); },
+    inApp: function () { return /KAKAOTALK|Instagram|FBAN|FBAV|NAVER\(inapp|Line\/|MicroMessenger/i.test(navigator.userAgent); },
     /** 앱 안 브라우저에서 기본 브라우저로 여는 주소 */
     externalUrl: function () {
       var here = location.href;
