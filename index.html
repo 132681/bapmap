@@ -145,8 +145,8 @@ main{padding:16px max(5vw,16px) 80px}
 @media(max-width:600px){.brand b{font-size:32px}.panel{padding:16px 16px 0}.item{grid-template-columns:36px minmax(0,1fr)}.dist{grid-column:2;text-align:left}.dist b{display:inline;margin-right:6px}}
 @media(prefers-reduced-motion:no-preference){.panel{animation:up .22s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.4}}}
 </style>
-<script src="data.js?v=20261130-7"></script>
-<script src="web.js?v=20261130-7"></script>
+<script src="data.js?v=20261130-8"></script>
+<script src="web.js?v=20261130-8"></script>
 </head>
 <body>
 <header>
@@ -236,7 +236,7 @@ let gpsState=APP?'finding':'off',gpsAcc=-1;
 const LIVE={FD6:null,AT4:null},LIVEERR={FD6:'',AT4:''},LOADING={FD6:false,AT4:false};
 const carts={};let tts=null;
 const $=id=>document.getElementById(id);
-const T=k=>L[lang][k];
+const T=k=>{const v=L[lang]&&L[lang][k];return v!=null?v:L.en[k]};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nm=o=>o.n?(o.n[lang]||o.n.en||o.ko):o.ko;
 const won=v=>'₩'+v.toLocaleString('en-US');
@@ -253,8 +253,35 @@ function sentence(items){
 }
 // 카카오 category_name "음식점 > 한식 > 육류,고기" → 화면 분류
 function kcat(c){if(/육류|고기|곱창|갈비|삼겹|막창/.test(c))return'bbq';if(/치킨/.test(c))return'chicken';if(/분식/.test(c))return'street';if(/국수|칼국수|냉면|국밥|면/.test(c))return c.includes('한식')||c.includes('국수')?'noodle':'other';if(/한식/.test(c))return'korean';return'other'}
-function ksub(c){const seg=String(c||'').split('>').map(s=>s.trim()).filter(Boolean),k=seg[1]||'',last=seg[seg.length-1]||'';
-  const tr=KC[k]?(lang==='ko'?k:KC[k][{en:0,ja:1,zh:2}[lang]]):k;return tr&&tr!==last?`${tr} · ${last}`:(tr||last)}
+// 카카오 세부 업종(마지막 단계) 번역 [영어, 일본어, 중국어]
+const KS={'육류,고기':['Grilled meat','焼肉','烤肉'],'삼겹살':['Pork belly BBQ','サムギョプサル','烤五花肉'],'갈비':['Galbi (ribs)','カルビ','排骨'],'곱창,막창':['Grilled tripe','ホルモン焼き','烤肠'],'소고기구이':['Beef BBQ','牛焼肉','烤牛肉'],'돼지고기구이':['Pork BBQ','豚焼肉','烤猪肉'],
+ '닭요리':['Chicken dishes','鶏料理','鸡肉料理'],'오리':['Duck','鴨料理','鸭肉'],'해물,생선':['Seafood','海鮮','海鲜'],'회':['Raw fish','刺身','生鱼片'],'조개':['Shellfish','貝料理','贝类'],'게,대게':['Crab','カニ料理','螃蟹'],'복어':['Pufferfish','ふぐ料理','河豚'],'장어':['Eel','うなぎ','鳗鱼'],'아구':['Monkfish','アンコウ','鮟鱇鱼'],
+ '설렁탕':['Ox bone soup','ソルロンタン','雪浓汤'],'순대':['Blood sausage soup','スンデ','米肠'],'국밥':['Rice soup','クッパ','汤饭'],'해장국':['Hangover soup','ヘジャングク','解酒汤'],'감자탕':['Pork bone stew','カムジャタン','土豆排骨汤'],'찌개,전골':['Stew & hot pot','チゲ・鍋','炖锅'],'곰탕':['Beef bone soup','コムタン','牛骨汤'],'삼계탕':['Ginseng chicken soup','参鶏湯','参鸡汤'],
+ '칼국수':['Knife-cut noodles','カルグクス','刀切面'],'냉면':['Cold noodles','冷麺','冷面'],'국수':['Noodles','麺','面条'],'한정식':['Korean set meal','韓定食','韩定食'],'쌈밥':['Wraps & rice','サムパプ','包饭'],'두부전문점':['Tofu','豆腐料理','豆腐料理'],'족발,보쌈':['Pork feet & boiled pork','豚足・ポッサム','猪蹄·菜包肉'],'백반,가정식':['Home-style meal','家庭料理','家常饭'],'죽':['Porridge','お粥','粥'],'만두':['Dumplings','餃子','饺子'],
+ '한식':['Korean','韓国料理','韩餐'],'분식':['Street food','粉食','小吃'],'떡볶이':['Tteokbokki','トッポッキ','炒年糕'],'김밥':['Gimbap','キンパ','紫菜包饭'],'샤브샤브':['Shabu-shabu','しゃぶしゃぶ','涮涮锅'],
+ '일식':['Japanese','和食','日料'],'초밥,롤':['Sushi','寿司','寿司'],'돈까스,우동':['Tonkatsu & udon','とんかつ・うどん','炸猪排·乌冬'],'일본식라면':['Ramen','ラーメン','日式拉面'],'퓨전일식':['Japanese fusion','創作和食','融合日料'],'일본식주점':['Izakaya','居酒屋','日式居酒屋'],'참치회':['Tuna sashimi','マグロ刺身','金枪鱼刺身'],
+ '중식':['Chinese','中華','中餐'],'중국요리':['Chinese','中華料理','中餐'],'양꼬치':['Lamb skewers','羊串焼き','羊肉串'],'훠궈':['Hot pot','火鍋','火锅'],'마라탕':['Malatang','麻辣湯','麻辣烫'],
+ '양식':['Western','洋食','西餐'],'이탈리안':['Italian','イタリアン','意大利菜'],'피자':['Pizza','ピザ','披萨'],'햄버거':['Burgers','ハンバーガー','汉堡'],'스테이크,립':['Steak','ステーキ','牛排'],'멕시칸,브라질':['Mexican','メキシコ料理','墨西哥菜'],'프랑스음식':['French','フレンチ','法餐'],
+ '베트남음식':['Vietnamese','ベトナム料理','越南菜'],'태국음식':['Thai','タイ料理','泰国菜'],'인도음식':['Indian','インド料理','印度菜'],'아시아음식':['Asian','アジア料理','亚洲菜'],
+ '치킨':['Fried chicken','チキン','炸鸡'],'술집':['Bar','酒場','酒吧'],'호프,요리주점':['Pub','ビアホール','啤酒屋'],'실내포장마차':['Korean pub (pocha)','屋台風居酒屋','韩式大排档'],'와인바':['Wine bar','ワインバー','葡萄酒吧'],'칵테일바':['Cocktail bar','カクテルバー','鸡尾酒吧'],'오뎅바':['Oden bar','おでんバー','关东煮酒吧'],
+ '제과,베이커리':['Bakery','ベーカリー','面包店'],'아이스크림':['Ice cream','アイスクリーム','冰淇淋'],'떡,한과':['Rice cakes & sweets','餅・韓菓','年糕·韩果'],'간식':['Snacks','軽食','零食'],'도시락':['Lunch box','弁当','便当'],'뷔페':['Buffet','ビュッフェ','自助餐'],'퓨전요리':['Fusion','フュージョン','融合菜'],'패스트푸드':['Fast food','ファストフード','快餐'],'카페':['Café','カフェ','咖啡馆'],'샌드위치':['Sandwiches','サンドイッチ','三明治'],
+ '도자기,도예촌':['Pottery studio','陶芸工房','陶艺工坊'],'먹자골목':['Food alley','グルメ横丁','美食街'],'호수':['Lake','湖','湖'],'카페거리':['Café street','カフェ通り','咖啡街'],'도보여행':['Walking trail','散策路','步行路线'],'테마거리':['Theme street','テーマ通り','主题街'],'온천':['Spa','スパ','温泉'],'전망대':['Observatory','展望台','观景台'],'테마파크':['Theme park','テーマパーク','主题乐园'],
+ '문화유적':['Historic site','史跡','历史遗迹'],'탑,비석':['Monument','記念碑','纪念碑'],'공원':['Park','公園','公园'],'도시근린공원':['Park','公園','公园'],'박물관':['Museum','博物館','博物馆'],'미술관':['Art museum','美術館','美术馆'],'시장':['Market','市場','市场'],'전통시장':['Traditional market','伝統市場','传统市场'],'궁':['Palace','宮殿','宫殿'],'사찰':['Temple','寺','寺庙'],'광장':['Plaza','広場','广场'],'산':['Mountain','山','山'],'관광,명소':['Attraction','観光名所','景点']};
+const LI={en:0,ja:1,zh:2};
+// 한글 → 로마자 (국어의 로마자 표기법 기본 규칙 + 연음). 외국인이 읽고 발음할 수 있게
+const RCHO=['g','kk','n','d','tt','r','m','b','pp','s','ss','','j','jj','ch','k','t','p','h'],RJUNG=['a','ae','ya','yae','eo','e','yeo','ye','o','wa','wae','oe','yo','u','wo','we','wi','yu','eu','ui','i'],
+ RJONG=['','k','k','k','n','n','n','t','l','k','m','l','l','l','p','l','m','p','p','t','t','ng','t','t','k','t','p','t'],RLINK={1:'g',2:'kk',4:'n',7:'d',8:'r',16:'m',17:'b',19:'s',20:'ss',22:'j',23:'ch',24:'k',25:'t',26:'p'};
+function rr(str){let out='',pj=0,pe=-1;
+  for(const ch of String(str||'')){const c=ch.charCodeAt(0);
+    if(c>=0xAC00&&c<=0xD7A3){const i=c-0xAC00,cho=Math.floor(i/588),jung=Math.floor(i%588/28),jong=i%28;let ini=RCHO[cho];
+      if(pj&&pe===out.length){const cut=t=>{out=out.slice(0,out.length-RJONG[pj].length)+t};if(cho===11&&RLINK[pj]){cut(RLINK[pj]);ini=''}else if(cho===5){if(pj===8||pj===4){cut('l');ini='l'}else if(pj===21||pj===16){ini='n'}else if(pj===1){cut('ng');ini='n'}else if(pj===17){cut('m');ini='n'}}else if((cho===2||cho===6)&&pj===1){cut('ng')}else if((cho===2||cho===6)&&pj===17){cut('m')}}
+      out+=ini+RJUNG[jung]+RJONG[jong];pj=jong;pe=out.length}
+    else{out+=ch;pj=0;pe=-1}}
+  return out.replace(/(^|[\s(·,])([a-z])/g,(m,a,b)=>a+b.toUpperCase())}
+const hasKo=t=>/[가-힣]/.test(t||'');
+const trSub=w=>{if(!w)return'';if(lang==='ko')return w;const e=KS[w];return e?e[LI[lang]??0]:(hasKo(w)?rr(w):w)};
+function ksub(c){const seg=String(c||'').split('>').map(s=>s.trim()).filter(Boolean),k=seg[1]||'',last=trSub(seg[seg.length-1]||'');
+  const tr=KC[k]?(lang==='ko'?k:KC[k][LI[lang]??0]):trSub(k);return tr&&tr!==last?`${tr} · ${last}`:(tr||last)}
 function fromLive(it,kind){return{live:true,id:'k'+it.id,ko:it.name,cat:kcat(it.category),sub:it.category,lat:+it.lat,lng:+it.lng,addr:it.address,phone:it.phone,url:it.url,kind}}
 
 /* ---------- 음성 ---------- */
@@ -337,7 +364,7 @@ function renderList(){
   const msg=LOADING[lk]?T('loading'):LIVEERR[lk]&&LIVEERR[lk]!=='no_key'?T('neterr'):'';
   $('list').innerHTML=(msg?`<div class="empty">${esc(msg)}</div>`:'')+(curRows.length?curRows.map(({x,m},i)=>{
     let title,sub;
-    if(x.live){title=esc(x.ko);const last=String(x.sub||'').split('>').pop().trim();sub=esc(food&&x.cat!=='other'?`${T(x.cat)} · ${last}`:ksub(x.sub))}
+    if(x.live){title=esc(x.ko)+(lang!=='ko'?`<small>${esc(rr(x.ko))}</small>`:'');const last=trSub(String(x.sub||'').split('>').pop().trim());sub=esc(food&&x.cat!=='other'&&last!==T(x.cat)?`${T(x.cat)} · ${last}`:ksub(x.sub))}
     else if(food){title=lang==='ko'?esc(x.ko):`${esc(nm(x))}<small>${esc(x.ko)}</small>`;
       const ps=x.menu.map(d=>d.p);sub=`${esc(T(x.cat))} · ${won(Math.min(...ps.filter(p=>p>3000)))}–${won(Math.max(...ps))} · ${esc(x.h)}`}
     else{title=lang==='ko'?esc(x.ko):`${esc(nm(x))}<small>${esc(x.ko)}</small>`;sub=esc((x.t[lang]||x.t.en).split(/[.。]/)[0])}
@@ -441,7 +468,7 @@ function stepsHtml(rt){
   const tr=T('turns');const out=[];
   (rt.legs[0].steps||[]).forEach(st=>{const m=st.maneuver||{},ty=m.type;let k=ty==='depart'?'depart':ty==='arrive'?'arrive':(m.modifier||'straight');
     if(!ARW[k])k='straight';if(ty!=='arrive'&&ty!=='depart'&&st.distance<4)return;
-    out.push(`<li><span class="ar">${ARW[k]}</span><span>${esc(tr[k]||k)}${st.name?`<small>${esc(st.name)}</small>`:''}</span><b>${ty==='arrive'?'':fmtD(st.distance)}</b></li>`)});
+    out.push(`<li><span class="ar">${ARW[k]}</span><span>${esc(tr[k]||k)}${st.name?`<small>${esc(lang==='ko'?st.name:rr(st.name))}</small>`:''}</span><b>${ty==='arrive'?'':fmtD(st.distance)}</b></li>`)});
   return out.slice(0,14).join('');
 }
 function detailMap(x){
@@ -482,7 +509,7 @@ function closeSlip(){$('slip').classList.remove('on');stopSpeech();overlay()}
 function stopSpeech(){speakDone();try{APP?NB.stopSpeaking():window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}}
 window.matgilBack=()=>{if($('slip').classList.contains('on')){closeSlip();return true}if($('sheet').classList.contains('on')){closeSheet();return true}return false};
 
-const head=(x,m,extra)=>`<div class="ph"><div><h2>${x.live||lang==='ko'?esc(x.ko):esc(nm(x))}</h2><p>${x.live||lang==='ko'?'':esc(x.ko)+' · '}${extra}${fmtD(m)} · ${esc(T('walk')(mins(m)))}</p></div><button class="x" data-close aria-label="Close">×</button></div>`;
+const head=(x,m,extra)=>`<div class="ph"><div><h2>${x.live||lang==='ko'?esc(x.ko):esc(nm(x))}</h2><p>${lang==='ko'?'':esc(x.live?rr(x.ko):x.ko)+' · '}${extra}${fmtD(m)} · ${esc(T('walk')(mins(m)))}</p></div><button class="x" data-close aria-label="Close">×</button></div>`;
 const phrases=list=>`<div class="phr"><h3>${esc(T('phr'))}</h3><div class="phrs">${list.map(([k,t],i)=>`<button data-p="${i}"><b>${esc(k)}</b><span>${esc(t[lang])}</span></button>`).join('')}</div></div><div class="live" aria-live="polite"></div>`;
 // 길안내: 지도(내 위치 → 목적지) + 방향·거리 + 카카오맵 도보 길찾기 + 구글/네이버
 function dirLinks(x,noMap){
