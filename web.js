@@ -65,7 +65,8 @@
     /** 카카오 지도 SDK (지도 그리기용). 키가 없거나 실패하면 reject */
     maps: function () { return loadSdk(); },
 
-    requestLocation: function () {
+    /** fresh=true 면 저장된 예전 위치를 쓰지 않고 새로 받음 */
+    requestLocation: function (fresh) {
       if (!geoOK) return cb('onNativeLocation', { ok: false, error: 'unavailable' });
       navigator.geolocation.getCurrentPosition(
         function (p) {
@@ -74,7 +75,7 @@
         function (e) {
           cb('onNativeLocation', { ok: false, error: e && e.code === 1 ? 'denied' : 'unavailable' });
         },
-        { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 }
+        { enableHighAccuracy: true, timeout: 20000, maximumAge: fresh ? 0 : 15000 }
       );
     },
 
