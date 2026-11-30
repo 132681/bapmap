@@ -153,13 +153,18 @@ main{padding:16px max(5vw,16px) 80px}
 .steps li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
 .steps .ar{font-size:22px;line-height:1;text-align:center;color:var(--red)}.steps small{color:var(--mut);margin-left:6px}.steps b{white-space:nowrap}
 .ext{margin:16px 0 0;font-size:13px;color:var(--mut)}
+.qbar{margin-top:12px;display:flex;align-items:center;gap:10px;width:100%;max-width:560px;min-height:48px;padding:0 16px;border-radius:12px;border:0;background:#fff;color:#5d6168;font-size:16px;text-align:left;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.qbar svg{width:20px;height:20px;flex:none;color:var(--red)}
+.qform{display:flex;gap:8px;margin-top:14px}.qform input{flex:1;min-width:0;min-height:54px;font:inherit;font-size:17px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}.qform input:focus{border-color:var(--red);outline:0}.qform .go{min-height:54px;padding:0 20px}
+.qres{margin-top:14px}.qres .num{font-size:15px}.qback{margin-top:12px;min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--line);background:var(--card);font-weight:500;font-size:14px}
 .links.sub{margin-top:8px}.links.sub a{background:var(--card);color:var(--ink);min-height:40px;font-size:14px}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.mapwrap{position:static}.fig{min-height:300px}}
 @media(max-width:600px){.brand b{font-size:32px}.panel{padding:16px 16px 0}.item{grid-template-columns:36px minmax(0,1fr)}.dist{grid-column:2;text-align:left}.dist b{display:inline;margin-right:6px}}
 @media(prefers-reduced-motion:no-preference){.panel{animation:up .22s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.4}}}
 </style>
-<script src="data.js?v=20261130-12"></script>
-<script src="web.js?v=20261130-12"></script>
+<script src="data.js?v=20261130-13"></script>
+<script src="stay.js?v=20261130-13"></script>
+<script src="web.js?v=20261130-13"></script>
 </head>
 <body>
 <header>
@@ -169,6 +174,7 @@ main{padding:16px max(5vw,16px) 80px}
       <div class="langs" id="langs" role="group" aria-label="Language"></div>
     </div>
     <div class="from"><label for="start" id="fromLbl"></label><select id="start"></select><div class="status" id="status" aria-live="polite"></div></div>
+    <button class="qbar" id="qBar" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span id="qLbl"></span></button>
     <div class="tabs" role="tablist">
       <button role="tab" id="tFood" aria-selected="true"></button>
       <button role="tab" id="tSights" aria-selected="false"></button>
@@ -199,6 +205,11 @@ const L={
  zh:{tag:'住处附近的美食与景点',from:'出发地点',gps:'我的位置（GPS）',food:'美食',sights:'景点',all:'全部',bbq:'烤肉',korean:'韩餐',street:'小吃',noodle:'面食',chicken:'炸鸡',other:'其他',vegc:'有素食',walk:m=>`步行${m}分钟`,you:'你的位置',rest:'餐厅',sight:'景点',hasMenu:'菜单·点餐',hours:'营业时间',total:'合计',order:'用韩语点餐',empty:'点 + 添加菜品',show:'请把这个画面给店员看',play:'用韩语说出来',again:'修改订单',phr:'常用语（点击播放）',spicy:'辣',veg:'素食',pork:'含猪肉',tip:'提示',finding:'正在获取位置…',gpsok:a=>a>0?`已定位（±${a} 米）`:'已定位',denied:'定位权限已关闭，以住处为基准显示',gpsfail:'无法获取位置，以住处为基准显示',retry:'重试',loading:'正在搜索附近…',none:'步行范围内没有找到。',nokey:'目前只显示推荐地点。设置 Kakao API 密钥后可显示附近所有餐厅。',neterr:'无法加载附近信息，请检查网络。',address:'地址',phone:'电话',directions:'导航',nomenu:'暂无翻译菜单。指着菜单并使用下面的短句吧。',taxi:'出租车：说出目的地',noteWeb:'弘大地区示例数据。餐厅与价格仅为示例，景点为真实地点。',noteApp:'附近信息来自 Kakao Local。标有“菜单·点餐”的店铺有翻译菜单。',nosound:'此手机未安装韩语语音，请直接出示画面。',install:'安装韩语语音',speaking:'播放中…',silent:'没有声音。请调高媒体音量，或用 Chrome/Safari 打开此页面。也可以直接出示画面。',openBrowser:'用浏览器打开',dirs:['北','东北','东','东南','南','西南','西','西北'],away:(d,w)=>`${w}方向 ${d}`,nav:'Kakao 地图',gmaps:'Google 地图',straight:'',routeLoading:'正在查找步行路线…',routeFail:'无法获取步行路线，以直线显示。',routeOk:(d,t)=>`步行路线 ${d} · 约${t}分钟`,startNav:'▶ 开始导航（地图跟随）',stopNav:'■ 停止跟随',optional:'也可以用地图应用打开',osm:'步行路线 © OpenStreetMap contributors',compass:'方向',myLoc:'我的位置',findStay:n=>`回到 ${n}`,stayTag:'您的住处',taxiShow:'请把这个地址给出租车司机看',needGps:'开启定位后，即可显示从当前位置回去的路线。',permHint:'如果之前拒绝过，请在浏览器设置中允许本网站使用位置。',ga:'直走',gar:'右前方',gal:'左前方',gr:'向右',gl:'向左',gb:'掉头',gHint:'手机放平，箭头会指向前进方向。',noCompass:'此手机或浏览器无法获取方向。',turns:{depart:'出发',arrive:'到达',left:'左转',right:'右转','slight left':'稍向左','slight right':'稍向右','sharp left':'向左急转','sharp right':'向右急转',straight:'直行',uturn:'掉头'},common:'用常见菜单点餐',commonNote:'这类餐厅的常见菜品。价格因店而异，请看店内菜单。',items:n=>`${n}份`},
  ko:{tag:'숙소 근처 맛집과 관광',from:'출발 위치',gps:'내 위치 (GPS)',food:'맛집',sights:'관광',all:'전체',bbq:'고기구이',korean:'한식',street:'분식',noodle:'면',chicken:'치킨',other:'기타',vegc:'채식 가능',walk:m=>`도보 ${m}분`,you:'현재 위치',rest:'맛집',sight:'관광지',hasMenu:'메뉴·주문',hours:'영업시간',total:'합계',order:'한국어로 주문하기',empty:'+ 를 눌러 메뉴를 담으세요',show:'이 화면을 직원에게 보여주세요',play:'한국어로 말하기',again:'주문 수정',phr:'자주 쓰는 말 (누르면 재생)',spicy:'매움',veg:'채식',pork:'돼지고기',tip:'팁',finding:'현재 위치 찾는 중…',gpsok:a=>a>0?`위치 확인 (±${a} m)`:'위치 확인',denied:'위치 권한이 꺼져 있어 숙소 기준으로 보여드려요',gpsfail:'위치를 못 찾아 숙소 기준으로 보여드려요',retry:'다시 시도',loading:'주변 검색 중…',none:'걸어갈 거리에 결과가 없어요.',nokey:'추천 장소만 표시 중. 카카오 API 키를 넣으면 주변 전체 맛집이 나와요.',neterr:'주변 정보를 불러오지 못했어요. 인터넷 연결을 확인하세요.',address:'주소',phone:'전화',directions:'길찾기',nomenu:'번역 메뉴가 아직 없어요. 메뉴판을 가리키며 아래 문장을 쓰세요.',taxi:'택시: 목적지 말하기',noteWeb:'홍대 지역 샘플 데이터입니다. 식당·가격은 예시이며 관광지는 실제 장소입니다.',noteApp:'주변 정보: 카카오 로컬. "메뉴·주문" 표시가 있는 곳은 번역 메뉴가 있어요.',nosound:'이 휴대폰에 한국어 음성이 없어요. 화면을 보여주세요.',install:'한국어 음성 설치',speaking:'말하는 중…',silent:'소리가 나지 않았어요. 휴대폰 미디어 볼륨을 올리거나, 크롬·사파리에서 열어 보세요. 화면을 보여줘도 돼요.',openBrowser:'기본 브라우저로 열기',dirs:['북쪽','북동쪽','동쪽','남동쪽','남쪽','남서쪽','서쪽','북서쪽'],away:(d,w)=>`${w}으로 ${d}`,nav:'카카오맵',gmaps:'구글맵',straight:'',routeLoading:'걷는 길을 찾는 중…',routeFail:'걷는 길을 불러오지 못해 직선으로 보여드려요.',routeOk:(d,t)=>`걷는 길 ${d} · 약 ${t}분`,startNav:'▶ 길안내 시작 (지도가 따라와요)',stopNav:'■ 따라가기 끄기',optional:'필요하면 지도 앱으로 열기',osm:'도보 경로 © OpenStreetMap contributors',compass:'방향',myLoc:'내 위치',findStay:n=>`${n} 찾기`,stayTag:'내 숙소',taxiShow:'택시 기사님께 이 주소를 보여주세요',needGps:'위치를 켜면 지금 있는 곳에서 숙소로 가는 길을 보여드려요.',permHint:'예전에 차단했다면 브라우저 설정에서 이 사이트의 위치 권한을 허용해 주세요.',ga:'앞으로 가세요',gar:'오른쪽 앞으로',gal:'왼쪽 앞으로',gr:'오른쪽으로',gl:'왼쪽으로',gb:'뒤로 돌아가세요',gHint:'휴대폰을 평평하게 들면 화살표가 갈 방향을 가리켜요.',noCompass:'이 휴대폰·브라우저에서는 방향을 읽을 수 없어요.',turns:{depart:'출발',arrive:'도착',left:'좌회전',right:'우회전','slight left':'왼쪽 방향','slight right':'오른쪽 방향','sharp left':'왼쪽으로 크게','sharp right':'오른쪽으로 크게',straight:'직진',uturn:'유턴'},common:'기본 메뉴로 주문하기',commonNote:'이런 식당에 흔히 있는 메뉴예요. 가격은 식당마다 달라서 가게 메뉴판을 확인하세요.',items:n=>`${n}개`}};
 const LANGS=[['en','EN'],['ja','日本語'],['zh','中文'],['ko','한국어']];
+// 목적지 검색
+Object.assign(L.en,{qbar:'Search an address or place',qTitle:'Go somewhere else',qSub:'Type a place name or an address. Korean names and addresses work best.',qPh:'e.g. 롯데월드타워 / Lotte World Tower',qGo:'Search',qNone:'Nothing found. Try the Korean name or the address.',qBack:'← Back to results',qAddrRes:'Address'});
+Object.assign(L.ja,{qbar:'住所・場所を検索',qTitle:'目的地を検索',qSub:'場所の名前か住所を入力してください。韓国語の名前・住所がいちばん確実です。',qPh:'例）롯데월드타워 / Lotte World Tower',qGo:'検索',qNone:'見つかりませんでした。韓国語の名前か住所で試してください。',qBack:'← 検索結果に戻る',qAddrRes:'住所'});
+Object.assign(L.zh,{qbar:'搜索地址或地点',qTitle:'去别的地方',qSub:'输入地点名称或地址。韩文名称和地址最准确。',qPh:'例如：롯데월드타워 / Lotte World Tower',qGo:'搜索',qNone:'没有找到。请试试韩文名称或地址。',qBack:'← 返回搜索结果',qAddrRes:'地址'});
+Object.assign(L.ko,{qbar:'주소·장소 검색',qTitle:'목적지 검색',qSub:'장소 이름이나 주소를 입력하세요.',qPh:'예) 롯데월드타워, 올림픽로 300',qGo:'검색',qNone:'검색 결과가 없어요. 다른 이름이나 주소로 해 보세요.',qBack:'← 검색 결과로',qAddrRes:'주소'});
 const U={인분:['serving','servings','人前','人份'],그릇:['bowl','bowls','杯','碗'],접시:['plate','plates','皿','盘'],병:['bottle','bottles','本','瓶'],잔:['glass','glasses','杯','杯'],개:['piece','pieces','個','个'],줄:['roll','rolls','本','条'],마리:['whole','whole','羽','只'],장:['order','orders','枚','张']};
 // 카카오 업종(두 번째 단계) 번역
 const KC={한식:['Korean','韓国料理','韩餐'],중식:['Chinese','中華','中餐'],일식:['Japanese','和食','日料'],양식:['Western','洋食','西餐'],분식:['Street food','粉食','小吃'],치킨:['Chicken','チキン','炸鸡'],술집:['Bar','居酒屋','酒吧'],아시아음식:['Asian','アジア料理','亚洲菜'],패스트푸드:['Fast food','ファストフード','快餐'],간식:['Snacks','軽食','零食'],뷔페:['Buffet','ビュッフェ','自助餐'],퓨전요리:['Fusion','フュージョン','融合菜'],패밀리레스토랑:['Family restaurant','ファミレス','家庭餐厅'],샤브샤브:['Shabu-shabu','しゃぶしゃぶ','涮锅'],도시락:['Lunch box','弁当','便当'],'관광,명소':['Attraction','観光名所','景点'],'문화,예술':['Arts & culture','文化・芸術','文化艺术']};
@@ -355,6 +366,7 @@ function renderChrome(){
   if($('compassLbl'))$('compassLbl').textContent=T('compass');
   if($('locBtn'))$('locBtn').setAttribute('aria-label',T('myLoc'));
   if($('homeLbl'))$('homeLbl').textContent=T('findStay')(STAY_NAME);
+  if($('qBar')){$('qLbl').textContent=T('qbar');$('qBar').style.display=APP&&HASKEY?'':'none'}
   document.documentElement.lang=lang;
   GPS.n={[lang]:T('gps')};
   $('tagline').textContent=T('tag');$('fromLbl').textContent=T('from');
@@ -450,7 +462,55 @@ function kDraw(){
   KME=ov(KM,LL(start),meEl(),99,0.5);KOV.push(KME);
   KM.relayout();if(Date.now()<holdView){KM.setCenter(LL(start))}else if(curRows.length)KM.setBounds(b,40,30,30,30);else{KM.setCenter(LL(start));KM.setLevel(4)}
 }
-if(APP&&NB.maps){NB.maps().then(k=>{K=k;kDraw()},()=>{})}
+if(APP&&NB.maps){NB.maps().then(k=>{K=k;kDraw();autoStations()},()=>{})}
+/* 링크로 받은 숙소: 가까운 지하철역을 카카오에서 찾아 '출발 위치'에 넣음 (data.js 의 역 목록 대신) */
+function autoStations(){
+  if(!D.autoStations||!K||!K.maps.services)return;const svc=K.maps.services;
+  try{new svc.Places().categorySearch('SW8',(data,status)=>{
+    if(status!==svc.Status.OK||!data)return;const by=new Map();
+    data.forEach(d=>{const p=String(d.place_name||'').split(/\s+/),base=p[0],ln=(p[1]||'').match(/^(\d+)호선$/);if(!base)return;
+      if(!by.has(base))by.set(base,{lat:+d.y,lng:+d.x,l:[]});if(ln&&by.get(base).l.indexOf(ln[1])<0)by.get(base).l.push(ln[1])});
+    let i=0;for(const [ko,v] of by){if(i>=4)break;const R=rr(ko.replace(/역$/,'')),l=v.l.join('·');
+      STARTS.push({id:'st'+i,lat:v.lat,lng:v.lng,n:{en:`${R} Station${l?` (Line ${l})`:''}`,ja:`${R}駅${l?`（${l}号線）`:''}`,zh:`${R}站${l?`（${l}号线）`:''}`,ko:ko+(l?` (${l}호선)`:'')}});i++}
+    renderChrome()},{location:LL(D.stay),radius:2000,sort:svc.SortBy.DISTANCE})}catch(e){}
+}
+/* ---------- 목적지 검색: 주소나 장소 이름 → 걸어가는 길 ---------- */
+let qText='',qList=[],qBusy=0;const enA=a=>window.BapStay?BapStay.enAddr(a):rr(a);
+function openSearch(){
+  stopWatch();
+  openSheet(`<div class="ph"><div><h2>${esc(T('qTitle'))}</h2><p>${esc(T('qSub'))}</p></div><button class="x" data-close aria-label="Close">×</button></div>
+  <form class="qform" id="qform" autocomplete="off"><input id="q" type="search" enterkeyhint="search" placeholder="${esc(T('qPh'))}" value="${esc(qText)}"><button class="go" type="submit">${esc(T('qGo'))}</button></form>
+  <div class="list qres" id="qres"></div><div style="height:20px"></div>`);
+  renderQ();const i=$('q');if(i&&!qList.length)try{i.focus()}catch(e){}
+}
+function renderQ(msg){
+  const r=$('qres');if(!r)return;
+  if(msg){r.innerHTML=`<div class="empty">${esc(msg)}</div>`;return}
+  r.innerHTML=qList.map((x,i)=>{const m=dist(start,x);
+    return `<button class="item" data-q="${i}"><span class="num">${x.isAddr?'⌂':i+1}</span><span><h3>${esc(x.ko)}${lang!=='ko'?`<small>${esc(x.isAddr?enA(x.ko):rr(x.ko))}</small>`:''}</h3><p>${esc(x.isAddr?(x.jibun||T('qAddrRes')):[ksub(x.sub),x.addr].filter(Boolean).join(' · '))}</p></span><span class="dist"><b>${fmtD(m)}</b>${esc(T('walk')(mins(m)))}</span></button>`}).join('');
+}
+function doSearch(text){
+  text=String(text||'').trim().slice(0,80);if(!text)return;qText=text;
+  if(!K||!K.maps.services){renderQ(T('neterr'));return}
+  const svc=K.maps.services,seq=++qBusy;let addrs=null,places=null;renderQ(T('loading'));
+  const done=()=>{if(seq!==qBusy||addrs==null||places==null)return;
+    const seen=new Set(addrs.map(a=>a.ko));qList=addrs.slice(0,3).concat(places.filter(p=>!seen.has(p.addr))).slice(0,15);
+    if(qList.length)renderQ();else renderQ(T('qNone'))};
+  try{new svc.Geocoder().addressSearch(text,(data,status)=>{
+    addrs=status===svc.Status.OK?data.map(d=>{const ra=d.road_address,ja=d.address;return {dest:true,isAddr:true,ko:(ra&&ra.address_name)||d.address_name,jibun:ja&&ja.address_name&&ra?ja.address_name:'',lat:+d.y,lng:+d.x}}):[];done()})}catch(e){addrs=[];done()}
+  try{new svc.Places().keywordSearch(text,(data,status)=>{
+    places=status===svc.Status.OK?data.map(d=>({dest:true,live:true,ko:d.place_name,sub:d.category_name,addr:d.road_address_name||d.address_name,phone:d.phone,url:d.place_url,lat:+d.y,lng:+d.x})):[];done()},
+    {location:LL(start),size:15})}catch(e){places=[];done()}
+}
+function openDest(x){
+  if(!x)return;stopWatch();const m=dist(start,x);
+  phraseList=[[`${x.ko}까지 가 주세요.`,{en:T('taxi'),ja:T('taxi'),zh:T('taxi'),ko:T('taxi')}]];
+  const title=`<div class="ph"><div><h2>${esc(x.ko)}</h2><p>${lang==='ko'?'':esc(x.isAddr?enA(x.ko):rr(x.ko))+' · '}${x.sub?esc(ksub(x.sub))+' · ':''}${fmtD(m)} · ${esc(T('walk')(mins(m)))}</p></div><button class="x" data-close aria-label="Close">×</button></div>`;
+  const info=x.isAddr?`<div class="taxi"><span>${esc(T('taxiShow'))}</span><b>${esc(x.ko)}</b>${x.jibun?`<small>${esc(x.jibun)}</small>`:''}</div>`
+    :`<div class="info">${x.addr?`<div><span>${esc(T('address'))}</span><span>${esc(x.addr)}</span></div>`:''}${x.phone?`<div><span>${esc(T('phone'))}</span><span>${esc(x.phone)}</span></div>`:''}</div>`;
+  openSheet(`${title}<button class="qback" data-qback>${esc(T('qBack'))}</button>${info}${dirLinks(x)}${phrases(phraseList)}<div style="height:20px"></div>`);
+  detailMap(x);
+}
 function bearing(a,b){const p=Math.PI/180,y=Math.sin((b.lng-a.lng)*p)*Math.cos(b.lat*p),x=Math.cos(a.lat*p)*Math.sin(b.lat*p)-Math.sin(a.lat*p)*Math.cos(b.lat*p)*Math.cos((b.lng-a.lng)*p);return (Math.atan2(y,x)/p+360)%360}
 const STAY_NAME=D.stayName||'My stay';
 const org=x=>x&&x.stay&&gpsState==='ok'?GPS:start;
@@ -576,7 +636,7 @@ function openStay(refresh){
   if(APP&&!refresh)locate(true); // 숙소 찾기는 항상 새 위치로
   phraseList=D.stayAddr?[[`${D.stayAddr}까지 가 주세요.`,{en:T('taxi'),ja:T('taxi'),zh:T('taxi'),ko:T('taxi')}]]:[];
   openSheet(`<div class="ph"><div><h2>${esc(STAY_NAME)}</h2><p>${esc(T('stayTag'))}</p></div><button class="x" data-close aria-label="Close">×</button></div>
-  ${D.stayAddr?`<div class="taxi"><span>${esc(T('taxiShow'))}</span><b>${esc(D.stayAddr)}</b><small>${esc(D.stayJibun||'')}${lang!=='ko'?' · '+esc(D.stayAddrEn||rr(D.stayAddr)):''}</small></div>`:''}
+  ${D.stayAddr?`<div class="taxi"><span>${esc(T('taxiShow'))}</span><b>${esc(D.stayAddr)}</b><small>${esc(D.stayJibun||'')}${lang!=='ko'?' · '+esc(D.stayAddrEn||(window.BapStay?BapStay.enAddr(D.stayAddr):rr(D.stayAddr))):''}</small></div>`:''}
   ${dirLinks(x)}${phraseList.length?phrases(phraseList):''}<div style="height:20px"></div>`);
   detailMap(x);
 }
@@ -617,7 +677,7 @@ function openSlip(){
 
 document.addEventListener('click',e=>{
   const t=e.target.closest('button,g[data-i]');if(!t)return;
-  if(t.dataset.l){lang=t.dataset.l;try{localStorage.setItem('mg-lang',lang)}catch(_){}renderChrome();renderList();if($('sheet').classList.contains('on')&&cur&&!$('panel').querySelector('.phr'))renderMenu();if($('slip').classList.contains('on'))openSlip();return}
+  if(t.dataset.l){lang=t.dataset.l;try{localStorage.setItem('mg-lang',lang)}catch(_){}renderChrome();renderList();if($('qform'))openSearch();else if($('sheet').classList.contains('on')&&cur&&!$('panel').querySelector('.phr'))renderMenu();if($('slip').classList.contains('on'))openSlip();return}
   if(t.id==='tFood'||t.id==='tSights'){tab=t.id==='tFood'?'food':'sights';$('tFood').setAttribute('aria-selected',tab==='food');$('tSights').setAttribute('aria-selected',tab==='sights');renderChrome();renderList();return}
   if(t.dataset.c){cat=t.dataset.c;renderList();return}
   if(t.dataset.i!==undefined){openPlace(+t.dataset.i);return}
@@ -630,6 +690,9 @@ document.addEventListener('click',e=>{
   if(t.id==='followBtn'){toggleFollow();return}
   if(t.id==='locBtn'){goMyLocation();return}
   if(t.id==='homeBtn'){openStay();return}
+  if(t.id==='qBar'){openSearch();return}
+  if(t.dataset.q!==undefined){openDest(qList[+t.dataset.q]);return}
+  if(t.hasAttribute('data-qback')){openSearch();return}
   if(t.id==='locBtn2'){if(DM){DM.setLevel(2);DM.panTo(LL(sel==='gps'&&gpsState==='ok'?GPS:start))}return}
   if(t.id==='compassBtn'){compassOn?stopCompass():startCompass(true);return}
   if(t.hasAttribute('data-generic')&&liveSel){stopWatch();const {x,m}=liveSel;cur={...x,id:'g'+x.id,menu:GENERIC[x.cat],generic:true};carts[cur.id]=carts[cur.id]||{};renderMenu(m);$('panel').scrollTop=0;return}
@@ -637,6 +700,7 @@ document.addEventListener('click',e=>{
   if(t.dataset.p!==undefined){const p=phraseList[+t.dataset.p];if(p)speak(p[0],t);return}
 });
 $('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
+document.addEventListener('submit',e=>{if(e.target.id==='qform'){e.preventDefault();const i=$('q');doSearch(i&&i.value);if(i)i.blur()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')window.matgilBack()});
 $('start').addEventListener('change',e=>{
   sel=e.target.value;userPicked=sel!=='gps';

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>밥맵 호스트 · 게스트 링크 만들기</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#d4281f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 밥맵 호스트 페이지 — 숙소 이름과 주소로 게스트용 링크 · QR · 안내 문구를 만듭니다 (저장하는 서버 없음) */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#141518);--ink:light-dark(#17181a,#f1f1ee);--mut:light-dark(#5d6168,#a6aab2);
+--card:light-dark(#f3f4f6,#1f2227);--line:light-dark(#e2e4e8,#30343b);
+--red:light-dark(#d4281f,#c9261d);--yel:#ffcf3f;--yelink:#2a1d00;--ok:light-dark(#1a7f45,#5cc98a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+header{background:var(--red);color:#fff;padding:20px max(5vw,16px) 22px}
+header b{font:400 32px/1.1 "Black Han Sans",sans-serif;margin-right:10px}
+header p{margin:8px 0 0;opacity:.95;max-width:46em}
+main{max-width:760px;margin:0 auto;padding:8px max(4vw,16px) 60px}
+section{margin-top:22px;padding:20px;border:1px solid var(--line);border-radius:16px}
+h2{margin:0 0 4px;font-size:20px;display:flex;gap:10px;align-items:center}
+h2 i{font-style:normal;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font-size:16px;flex:none}
+.sub{margin:0 0 12px;color:var(--mut);font-size:14px}
+label{display:block;font-weight:500;margin:14px 0 6px}
+input,textarea{width:100%;min-height:50px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-size:17px}
+input:focus,textarea:focus{border-color:var(--red);outline:0}
+textarea{min-height:240px;font-size:15px;line-height:1.55;resize:vertical}
+.row{display:flex;gap:8px}.row input{flex:1}
+.btn{min-height:50px;padding:0 18px;border-radius:12px;border:0;background:var(--yel);color:var(--yelink);font-weight:700;font-size:16px;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.line{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.res{display:grid;gap:8px;margin-top:10px}.res:empty{display:none}
+.res button{text-align:left;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg)}
+.res button b{display:block}.res button span{color:var(--mut);font-size:14px}
+.res .none{padding:12px 14px;border-radius:12px;background:var(--card);color:var(--mut)}
+#map{height:280px;border-radius:14px;overflow:hidden;margin-top:14px;background:var(--card);display:none}
+#map.on{display:block}
+.pin{margin-top:8px;font-size:14px;color:var(--mut)}.pin:empty{display:none}
+.pin button{margin-left:6px;min-height:34px;padding:0 10px;border-radius:17px;border:1.5px solid var(--line);background:var(--card);font-size:13px}
+.hint{font-size:13px;color:var(--mut);margin:6px 0 0}
+.warn{margin-top:10px;padding:12px 14px;border-radius:12px;background:light-dark(#fff6d6,#3a3214);font-size:14px}
+.link{font:14px/1.4 ui-monospace,Menlo,monospace;word-break:break-all;padding:12px 14px;border-radius:12px;background:var(--card);margin-top:4px}
+.qr{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;margin-top:8px}
+.qr img{width:220px;max-width:100%;border-radius:12px;border:1px solid var(--line);background:#fff}
+.qr p{flex:1 1 220px;margin:0;font-size:14px;color:var(--mut)}
+.locked{opacity:.45;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#17181a;color:#fff;padding:10px 18px;border-radius:22px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.ok{color:var(--ok);font-weight:700}
+</style>
+<script src="data.js?v=20261130-13"></script>
+<script>window.BAPMAP_HOST=true</script>
+<script src="stay.js?v=20261130-13"></script>
+<script src="qrcode.js?v=1.4.4"></script>
+</head>
+<body>
+<header>
+  <b>밥맵</b><span>BapMap · 호스트용</span>
+  <p>숙소 이름과 주소를 넣으면 <strong>게스트에게 보낼 링크, QR코드, 안내 문구</strong>가 만들어져요. 게스트는 앱을 설치하지 않고 링크만 열면 돼요.</p>
+</header>
+<main>
+  <section>
+    <h2><i>1</i>숙소 이름</h2>
+    <p class="sub">게스트 화면과 지도에 그대로 보여요. 영어로 쓰면 외국인 게스트가 읽기 쉬워요.</p>
+    <input id="name" maxlength="40" placeholder="예: Sh Stay" autocomplete="off">
+  </section>
+
+  <section>
+    <h2><i>2</i>숙소 주소</h2>
+    <p class="sub">도로명 주소, 지번(예: 방이동 102-15), 건물 이름 모두 검색할 수 있어요.</p>
+    <form class="row" id="qf" autocomplete="off"><input id="q" type="search" enterkeyhint="search" placeholder="예: 방이동 102-15"><button class="btn" type="submit">검색</button></form>
+    <div class="res" id="res"></div>
+    <div id="map"></div>
+    <div class="pin" id="pin"></div>
+    <div id="fields" class="locked">
+      <p class="hint">지도를 누르거나 핀을 끌어서 <b>건물 입구</b>에 맞추면 길안내가 더 정확해져요.</p>
+      <label for="addr">택시 기사에게 보여줄 주소 (도로명)</label>
+      <input id="addr" maxlength="80">
+      <label for="jibun">지번 (선택)</label>
+      <input id="jibun" maxlength="60">
+      <label for="en">영문 주소 (자동으로 만들어져요. 틀리면 고쳐 주세요)</label>
+      <input id="en" maxlength="120">
+    </div>
+  </section>
+
+  <section id="out" class="locked">
+    <h2><i>3</i>게스트에게 보내기</h2>
+    <p class="sub">에어비앤비 예약 확정 메시지나 체크인 안내에 넣으세요.</p>
+    <label>게스트 링크</label>
+    <div class="link" id="link">이름과 주소를 먼저 넣어 주세요.</div>
+    <div class="btns">
+      <button class="btn" id="copyLink" type="button">링크 복사</button>
+      <a class="btn line" id="preview" href="#" target="_blank" rel="noopener">게스트 화면 미리보기</a>
+    </div>
+
+    <label>QR코드 (숙소 안에 붙여 두기)</label>
+    <div class="qr"><img id="qrImg" alt="게스트 링크 QR코드"><p>냉장고나 현관에 붙여 두면 게스트가 카메라로 찍어서 바로 열 수 있어요.<br><br><a class="btn line" id="qrSave" download="bapmap-qr.png" href="#">QR 이미지 저장</a></p></div>
+
+    <label for="msg">안내 문구 (영어 · 중국어 · 일본어 · 한국어)</label>
+    <textarea id="msg"></textarea>
+    <div class="btns"><button class="btn" id="copyMsg" type="button">문구 전체 복사</button></div>
+
+    <div class="warn">🔒 링크에는 <b>숙소 주소</b>가 들어 있어요. 예약한 게스트에게만 보내 주세요.<br>현관 비밀번호나 와이파이 비밀번호는 링크에 넣지 않아요. 그런 정보는 에어비앤비 체크인 안내에 따로 적어 주세요.</div>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const B=window.BapStay,D=window.MATGIL_DATA||{};
+const KEY='bapmap-host';
+let st={name:'',lat:null,lng:null,addr:'',jibun:'',en:''},enEdited=false,K=null,map=null,marker=null,geo=null;
+try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&typeof v==='object'){st=Object.assign(st,v);enEdited=!!v.enEdited}}catch(e){}
+
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)}
+function copy(text){
+  const fb=()=>{const ta=document.createElement('textarea');ta.value=text;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();toast(ok?'복사했어요':'길게 눌러 직접 복사해 주세요')};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(()=>toast('복사했어요'),fb);else fb();
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(Object.assign({},st,{enEdited})))}catch(e){}}
+
+/* ---------- 카카오 지도 ---------- */
+function loadSdk(){return new Promise((ok,no)=>{const key=String(D.kakaoJsKey||'').trim();if(!key)return no('no_key');
+  const s=document.createElement('script');s.src='https://dapi.kakao.com/v2/maps/sdk.js?appkey='+encodeURIComponent(key)+'&libraries=services&autoload=false';
+  s.onload=()=>{try{kakao.maps.load(()=>ok(kakao))}catch(e){no('sdk')}};s.onerror=()=>no('sdk');document.head.appendChild(s)})}
+const sdk=loadSdk().then(k=>{K=k;geo=new k.maps.services.Geocoder();if(st.lat)showMap();return k});
+sdk.catch(()=>{$('res').innerHTML='<div class="none">지도를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.</div>'});
+
+function shortJibun(full){const t=String(full||'').trim().split(/\s+/);for(let i=t.length-1;i>0;i--){if(/(동|리|가)$/.test(t[i-1])&&/^(산)?\d/.test(t[i]))return t.slice(i-1).join(' ')}return full||''}
+function jibunOf(a){if(!a)return'';return `${a.region_3depth_name||''} ${a.mountain_yn==='Y'?'산 ':''}${a.main_address_no||''}${a.sub_address_no&&a.sub_address_no!=='0'?'-'+a.sub_address_no:''}`.trim()}
+
+let found=[];
+function search(text){
+  text=String(text||'').trim();if(!text)return;
+  $('res').innerHTML='<div class="none">찾는 중…</div>';
+  sdk.then(k=>{const svc=k.maps.services;
+    geo.addressSearch(text,(d,s)=>{
+      if(s===svc.Status.OK&&d.length){found=d.slice(0,6).map(r=>{const ra=r.road_address,ja=r.address;return {title:(ra&&ra.address_name)||r.address_name,sub:ja?ja.address_name:'',addr:(ra&&ra.address_name)||r.address_name,jibun:jibunOf(ja),lat:+r.y,lng:+r.x}});listFound();return}
+      new svc.Places().keywordSearch(text,(p,s2)=>{
+        found=s2===svc.Status.OK?p.slice(0,6).map(r=>({title:r.place_name,sub:r.road_address_name||r.address_name,addr:r.road_address_name||r.address_name,jibun:shortJibun(r.address_name),lat:+r.y,lng:+r.x})):[];
+        listFound()})})});
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function listFound(){
+  $('res').innerHTML=found.length?found.map((f,i)=>`<button type="button" data-f="${i}"><b>${esc(f.title)}</b><span>${esc(f.sub)}</span></button>`).join(''):'<div class="none">찾지 못했어요. 도로명 주소나 지번으로 다시 검색해 보세요.</div>';
+}
+function choose(f){
+  st.lat=f.lat;st.lng=f.lng;st.addr=f.addr||'';st.jibun=f.jibun||'';enEdited=false;st.en=B.enAddr(st.addr);
+  $('res').innerHTML='';$('pin').innerHTML='';fill();showMap();update();
+}
+function showMap(){
+  if(!K||st.lat==null)return;const box=$('map');box.classList.add('on');const p=new K.maps.LatLng(st.lat,st.lng);
+  if(!map){map=new K.maps.Map(box,{center:p,level:2});marker=new K.maps.Marker({position:p,draggable:true});marker.setMap(map);
+    K.maps.event.addListener(marker,'dragend',()=>moved(marker.getPosition()));
+    K.maps.event.addListener(map,'click',e=>{marker.setPosition(e.latLng);moved(e.latLng)})}
+  else{map.relayout();map.setCenter(p);marker.setPosition(p)}
+}
+function moved(ll){
+  st.lat=Math.round(ll.getLat()*1e5)/1e5;st.lng=Math.round(ll.getLng()*1e5)/1e5;update();
+  geo.coord2Address(st.lng,st.lat,(d,s)=>{if(s!==K.maps.services.Status.OK||!d[0])return;const r=d[0],a=(r.road_address&&r.road_address.address_name)||r.address.address_name;
+    if(a&&a!==st.addr){$('pin').innerHTML=`핀 위치의 주소: <b>${esc(a)}</b> <button type="button" id="useP">이 주소로 바꾸기</button>`;$('useP').onclick=()=>{st.addr=a;st.jibun=jibunOf(r.address);if(!enEdited)st.en=B.enAddr(a);$('pin').innerHTML='';fill();update()}}
+    else $('pin').innerHTML='<span class="ok">✓ 핀 위치와 주소가 같아요</span>'});
+}
+function fill(){$('addr').value=st.addr;$('jibun').value=st.jibun;$('en').value=st.en}
+
+/* ---------- 링크 · QR · 문구 ---------- */
+function message(link){
+  const n=st.name||'our place';
+  return `[EN] Welcome to ${n}! 🍚 Here is our neighborhood guide: nearby restaurants with translated menus, one-tap ordering in Korean, and walking directions back to ${n}. No app needed. Just open the link below and tap "Allow" when it asks for your location.
+
+[中文] 欢迎入住${n}！🍚 这是我们的周边指南：附近餐厅（菜单已翻译）、一键用韩语点餐，以及回到${n}的步行导航。无需安装App，打开下面的链接即可（询问位置时请点“允许”）。
+
+[日本語] ${n}へようこそ！🍚 周辺ガイドです。近くの飲食店（メニュー翻訳つき）、ワンタップで韓国語注文、${n}までの徒歩ルートが使えます。アプリ不要、下のリンクを開くだけです（位置情報は「許可」を選んでください）。
+
+[한국어] ${n}에 오신 걸 환영해요! 🍚 근처 맛집·관광지와 숙소까지 걸어오는 길을 볼 수 있는 안내 페이지예요. 앱 설치 없이 아래 링크를 열고, 위치 허용을 눌러 주세요.
+
+👉 ${link}`;
+}
+function qrPng(link){
+  const qr=qrcode(0,'M');qr.addData(link);qr.make();
+  const n=qr.getModuleCount(),W=720,q=560,cell=Math.floor(q/n),qs=cell*n,H=980;
+  const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+  g.fillStyle='#fff';g.fillRect(0,0,W,H);
+  g.fillStyle='#d4281f';g.fillRect(0,0,W,150);
+  g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';
+  g.font='700 54px "Black Han Sans","Noto Sans KR",sans-serif';g.fillText('밥맵 BapMap',W/2,62);
+  g.font='500 26px "Noto Sans KR",sans-serif';g.fillText('Food & sights near here',W/2,116);
+  const x0=(W-qs)/2,y0=190;g.fillStyle='#17181a';
+  for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(qr.isDark(r,k))g.fillRect(x0+k*cell,y0+r*cell,cell,cell);
+  g.fillStyle='#17181a';g.font='700 40px "Noto Sans KR",sans-serif';g.fillText(st.name||'',W/2,y0+qs+70,W-60);
+  g.fillStyle='#5d6168';g.font='500 24px "Noto Sans KR",sans-serif';
+  g.fillText('Scan with your camera · No app needed',W/2,y0+qs+130,W-60);
+  g.fillText('附近美食与景点 · 周辺グルメと観光 · 근처 맛집과 관광',W/2,y0+qs+172,W-60);
+  return c.toDataURL('image/png');
+}
+function update(){
+  st.name=$('name').value.trim();save();
+  const ready=!!(st.name&&st.lat!=null);
+  $('fields').classList.toggle('locked',st.lat==null);$('out').classList.toggle('locked',!ready);
+  if(!ready){$('link').textContent=st.lat==null?'주소를 검색해서 골라 주세요.':'숙소 이름을 넣어 주세요.';return}
+  const s=B.norm(st),link=B.link(s);
+  $('link').textContent=link;$('preview').href=B.link(s,true);
+  $('msg').value=message(link);
+  try{const png=qrPng(link);$('qrImg').src=png;$('qrSave').href=png;$('qrSave').download='bapmap-'+(st.name.replace(/[^\w가-힣-]+/g,'-').replace(/^-|-$/g,'')||'qr')+'.png'}catch(e){}
+}
+
+$('qf').addEventListener('submit',e=>{e.preventDefault();search($('q').value);$('q').blur()});
+$('res').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b)choose(found[+b.dataset.f])});
+$('name').addEventListener('input',update);
+$('addr').addEventListener('input',()=>{st.addr=$('addr').value.trim();if(!enEdited){st.en=B.enAddr(st.addr);$('en').value=st.en}update()});
+$('jibun').addEventListener('input',()=>{st.jibun=$('jibun').value.trim();update()});
+$('en').addEventListener('input',()=>{st.en=$('en').value.trim();enEdited=!!st.en;update()});
+$('copyLink').addEventListener('click',()=>copy($('link').textContent));
+$('copyMsg').addEventListener('click',()=>copy($('msg').value));
+$('name').value=st.name||'';fill();update();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(st.name&&st.lat!=null)update()});
+})();
+</script>
+</body>
+</html>
