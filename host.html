@@ -55,6 +55,11 @@ textarea{min-height:240px;font-size:15px;line-height:1.55;resize:vertical}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#17181a;color:#fff;padding:10px 18px;border-radius:22px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 .ok{color:var(--ok);font-weight:700}
+ol.how{margin:10px 0 0;padding-left:1.3em;font-size:15px}ol.how li{margin:4px 0}
+.lt{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+.lt button{min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:var(--bg);font-weight:700}
+.lt button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+#amsg{min-height:200px;margin-top:8px}
 </style>
 <script src="data.js?v=20261130-16"></script>
 <script>window.BAPMAP_HOST=true</script>
@@ -93,7 +98,7 @@ textarea{min-height:240px;font-size:15px;line-height:1.55;resize:vertical}
 
   <section id="out" class="locked">
     <h2><i>3</i>게스트에게 보내기</h2>
-    <p class="sub">에어비앤비 예약 확정 메시지나 체크인 안내에 넣으세요.</p>
+    <p class="sub">한 번만 보낼 때 쓰세요. 매번 자동으로 보내려면 아래 4번을 보세요.</p>
     <label>게스트 링크</label>
     <div class="link" id="link">이름과 주소를 먼저 넣어 주세요.</div>
     <div class="btns">
@@ -109,6 +114,29 @@ textarea{min-height:240px;font-size:15px;line-height:1.55;resize:vertical}
     <div class="btns"><button class="btn" id="copyMsg" type="button">문구 전체 복사</button></div>
 
     <div class="warn">🔒 링크에는 <b>숙소 주소</b>가 들어 있어요. 예약한 게스트에게만 보내 주세요.<br>현관 비밀번호나 와이파이 비밀번호는 링크에 넣지 않아요. 그런 정보는 에어비앤비 체크인 안내에 따로 적어 주세요.</div>
+  </section>
+
+  <section id="auto" class="locked">
+    <h2><i>4</i>에어비앤비에서 자동으로 보내기</h2>
+    <p class="sub">에어비앤비 <b>예약 메시지</b>에 한 번 넣어 두면, 앞으로 예약하는 모든 게스트에게 링크가 저절로 가요.</p>
+    <ol class="how">
+      <li>에어비앤비 앱 → <b>메시지</b> → 메뉴 → 설정의 <b>예약 메시지</b> (영어 화면: Messages → Scheduled messages)</li>
+      <li><b>+ 새 메시지</b> → 이름: <b>BapMap 안내</b></li>
+      <li>아래에서 언어를 골라 문구를 <b>복사 → 붙여넣기</b></li>
+      <li>메시지 <b>언어</b>와 <b>숙소</b>를 고르기 (언어마다 하나씩 만들면 게스트 언어에 맞춰 가요)</li>
+      <li>보내는 때: <b>체크인</b> 기준 <b>당일</b> 추천 (예약 확정 직후에 하나 더 만들어도 좋아요)</li>
+      <li><b>저장</b></li>
+    </ol>
+    <div class="lt" id="alangs" role="group" aria-label="메시지 언어">
+      <button type="button" data-al="en" aria-pressed="true">English</button>
+      <button type="button" data-al="zh" aria-pressed="false">中文</button>
+      <button type="button" data-al="ja" aria-pressed="false">日本語</button>
+      <button type="button" data-al="ko" aria-pressed="false">한국어</button>
+    </div>
+    <label for="amsg" style="position:absolute;width:1px;height:1px;overflow:hidden">예약 메시지 문구</label>
+    <textarea id="amsg" readonly></textarea>
+    <div class="btns"><button class="btn" id="copyA" type="button">이 문구 복사</button></div>
+    <p class="hint">메뉴 이름은 앱 버전에 따라 조금 다를 수 있어요. 한 가지만 만든다면 English 를 쓰세요.</p>
   </section>
 </main>
 <div class="toast" id="toast"></div>
@@ -172,6 +200,44 @@ function moved(ll){
 function fill(){$('addr').value=st.addr;$('jibun').value=st.jibun;$('en').value=st.en}
 
 /* ---------- 링크 · QR · 문구 ---------- */
+function msgs(link){
+  const n=st.name||'our place';
+  return {
+en:`Hi! Your neighborhood guide for ${n} is ready 🍚
+
+• Restaurants nearby, with translated menus
+• Tap a button and your phone orders in Korean for you
+• Walking directions back to ${n}, plus a taxi address card
+
+No app needed. Open this link and tap "Allow" for location:
+${link}`,
+zh:`您好！这是${n}的周边指南 🍚
+
+• 附近餐厅，菜单已翻译
+• 点一下，手机替你用韩语点餐
+• 回到${n}的步行导航和出租车地址卡
+
+无需安装App。打开链接，询问位置时请点“允许”：
+${link}`,
+ja:`こんにちは！${n}の周辺ガイドです 🍚
+
+• 近くの飲食店（メニュー翻訳つき）
+• ボタンひとつでスマホが韓国語で注文
+• ${n}までの徒歩ルートとタクシー用の住所カード
+
+アプリ不要です。リンクを開いて、位置情報は「許可」を選んでください：
+${link}`,
+ko:`안녕하세요! ${n} 주변 안내 페이지예요 🍚
+
+• 근처 맛집과 번역된 메뉴
+• 버튼을 누르면 한국어로 대신 주문
+• 숙소까지 걷는 길과 택시용 주소 카드
+
+앱 설치 없이 링크를 열고 위치 허용을 눌러 주세요:
+${link}`};
+}
+let aLang='en',aMsgs=null;
+function showA(){if(aMsgs)$('amsg').value=aMsgs[aLang];document.querySelectorAll('[data-al]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.al===aLang))}
 function message(link){
   const n=st.name||'our place';
   return `[EN] Welcome to ${n}! 🍚 Here is our neighborhood guide: nearby restaurants with translated menus, one-tap ordering in Korean, and walking directions back to ${n}. No app needed. Just open the link below and tap "Allow" when it asks for your location.
@@ -204,11 +270,11 @@ function qrPng(link){
 function update(){
   st.name=$('name').value.trim();save();
   const ready=!!(st.name&&st.lat!=null);
-  $('fields').classList.toggle('locked',st.lat==null);$('out').classList.toggle('locked',!ready);
+  $('fields').classList.toggle('locked',st.lat==null);$('out').classList.toggle('locked',!ready);$('auto').classList.toggle('locked',!ready);
   if(!ready){$('link').textContent=st.lat==null?'주소를 검색해서 골라 주세요.':'숙소 이름을 넣어 주세요.';return}
   const s=B.norm(st),link=B.link(s);
   $('link').textContent=link;$('preview').href=B.link(s,true);
-  $('msg').value=message(link);
+  $('msg').value=message(link);aMsgs=msgs(link);showA();
   try{const png=qrPng(link);$('qrImg').src=png;$('qrSave').href=png;$('qrSave').download='bapmap-'+(st.name.replace(/[^\w가-힣-]+/g,'-').replace(/^-|-$/g,'')||'qr')+'.png'}catch(e){}
 }
 
@@ -220,6 +286,8 @@ $('jibun').addEventListener('input',()=>{st.jibun=$('jibun').value.trim();update
 $('en').addEventListener('input',()=>{st.en=$('en').value.trim();enEdited=!!st.en;update()});
 $('copyLink').addEventListener('click',()=>copy($('link').textContent));
 $('copyMsg').addEventListener('click',()=>copy($('msg').value));
+$('alangs').addEventListener('click',e=>{const b=e.target.closest('[data-al]');if(b){aLang=b.dataset.al;showA()}});
+$('copyA').addEventListener('click',()=>copy($('amsg').value));
 $('name').value=st.name||'';fill();update();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(st.name&&st.lat!=null)update()});
 })();
