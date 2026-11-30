@@ -1,0 +1,131 @@
+// 밥맵(BapMap) 웹 어댑터 — 웹사이트에서 앱(window.Android)과 같은 기능을 제공
+//   위치: 브라우저 Geolocation (HTTPS 주소에서만 동작)
+//   주변 검색: 카카오맵 JavaScript SDK (services 라이브러리, categorySearch)
+//   음성: 브라우저 speechSynthesis (ko-KR)
+//   뒤로가기: 메뉴·주문서가 열려 있으면 휴대폰 뒤로가기로 먼저 닫힘 (history API)
+// index.html 은 결과를 window.onNativeLocation / onNativePlaces / onNativeSpeech 로 받습니다.
+(function () {
+  if (window.Android) return; // 안드로이드 앱 안에서는 네이티브 브리지를 사용
+
+  var D = window.MATGIL_DATA || {};
+  var key = String(D.kakaoJsKey || '').trim();
+  var fp = document.featurePolicy;
+  var geoOK = window.isSecureContext && 'geolocation' in navigator &&
+    !(fp && fp.allowsFeature && !fp.allowsFeature('geolocation'));
+
+  // 위치도 키도 쓸 수 없으면(예: 미리보기 창) 샘플 모드로 둔다
+  if (!geoOK && !key) return;
+
+  function cb(fn, payload) {
+    setTimeout(function () { if (typeof window[fn] === 'function') window[fn](payload); }, 0);
+  }
+
+  // ---------- 카카오맵 SDK 지연 로드 ----------
+  var sdk = null;
+  function loadSdk() {
+    if (sdk) return sdk;
+    sdk = new Promise(function (resolve, reject) {
+      if (!key) return reject('no_key');
+      var s = document.createElement('script');
+      s.src = 'https://dapi.kakao.com/v2/maps/sdk.js?appkey=' + encodeURIComponent(key) + '&libraries=services&autoload=false';
+      s.onload = function () {
+        try { window.kakao.maps.load(function () { resolve(window.kakao); }); }
+        catch (e) { reject('sdk'); }
+      };
+      s.onerror = function () { reject('sdk'); };
+      document.head.appendChild(s);
+    });
+    sdk.catch(function () { sdk = null; }); // 실패하면 다음 검색 때 다시 시도
+    return sdk;
+  }
+
+  function toItem(d) {
+    return {
+      id: d.id, name: d.place_name, category: d.category_name, phone: d.phone,
+      address: d.road_address_name || d.address_name,
+      lat: parseFloat(d.y) || 0, lng: parseFloat(d.x) || 0,
+      distance: parseInt(d.distance, 10) || -1, url: d.place_url
+    };
+  }
+
+  // ---------- 음성 ----------
+  var ss = window.speechSynthesis || null;
+  if (ss) { try { ss.getVoices(); ss.onvoiceschanged = function () { ss.getVoices(); }; } catch (e) {} }
+
+  // ---------- 뒤로가기 ----------
+  var pushed = false, skipPop = false;
+  window.addEventListener('popstate', function () {
+    if (skipPop) { skipPop = false; return; }
+    if (pushed) { pushed = false; if (window.matgilBack) window.matgilBack(); }
+  });
+
+  window.MatgilWeb = {
+    isApp: function () { return true; },
+    hasKakaoKey: function () { return !!key; },
+
+    requestLocation: function () {
+      if (!geoOK) return cb('onNativeLocation', { ok: false, error: 'unavailable' });
+      navigator.geolocation.getCurrentPosition(
+        function (p) {
+          cb('onNativeLocation', { ok: true, lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy || -1 });
+        },
+        function (e) {
+          cb('onNativeLocation', { ok: false, error: e && e.code === 1 ? 'denied' : 'unavailable' });
+        },
+        { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 }
+      );
+    },
+
+    searchNearby: function (lat, lng, radius, category) {
+      if (['FD6', 'AT4', 'CE7'].indexOf(category) < 0) return;
+      loadSdk().then(function (kakao) {
+        var svc = kakao.maps.services, items = [], pages = 0;
+        var finish = function () { cb('onNativePlaces', { ok: true, category: category, items: items }); };
+        new svc.Places().categorySearch(category, function (data, status, pg) {
+          if (status === svc.Status.OK) {
+            data.forEach(function (d) { items.push(toItem(d)); });
+            pages++;
+            if (pg && pg.hasNextPage && pages < 3) pg.nextPage(); else finish();
+          } else if (status === svc.Status.ZERO_RESULT) {
+            finish();
+          } else if (items.length) {
+            finish();
+          } else {
+            cb('onNativePlaces', { ok: false, category: category, error: 'network' });
+          }
+        }, {
+          location: new kakao.maps.LatLng(lat, lng),
+          radius: Math.min(20000, Math.max(100, radius | 0)),
+          sort: svc.SortBy.DISTANCE
+        });
+      }, function (err) {
+        cb('onNativePlaces', { ok: false, category: category, error: err === 'no_key' ? 'no_key' : 'sdk' });
+      });
+    },
+
+    /** false 를 돌려주면 이 기기에 한국어 음성이 없음 → 화면만 보여주기 */
+    speak: function (text) {
+      if (!ss || typeof SpeechSynthesisUtterance === 'undefined') return false;
+      var voices = ss.getVoices();
+      var ko = voices.filter(function (v) { return /^ko/i.test(v.lang); })[0];
+      if (voices.length && !ko) return false;
+      try {
+        ss.cancel();
+        var u = new SpeechSynthesisUtterance(String(text).slice(0, 500));
+        u.lang = 'ko-KR'; u.rate = 0.9;
+        if (ko) u.voice = ko;
+        u.onend = u.onerror = function () { cb('onNativeSpeech', { state: 'done' }); };
+        ss.speak(u);
+        return true;
+      } catch (e) { return false; }
+    },
+    stopSpeaking: function () { try { if (ss) ss.cancel(); } catch (e) {} },
+
+    openUrl: function (url) { if (/^https:\/\//.test(url)) window.open(url, '_blank', 'noopener'); },
+
+    setOverlayOpen: function (open) {
+      if (open && !pushed) { history.pushState({ matgil: 1 }, ''); pushed = true; }
+      else if (!open && pushed) { pushed = false; skipPop = true; history.back(); }
+    }
+  };
+})();
