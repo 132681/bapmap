@@ -109,7 +109,7 @@
 
     /** false 를 돌려주면 이 기기에 한국어 음성이 없음 → 화면만 보여주기
      *  2.5초 안에 말하기가 시작되지 않으면 onNativeSpeech({state:'error', reason:'silent'}) */
-    speak: function (text) {
+    speak: function (text, rate) {
       if (!ss || typeof SpeechSynthesisUtterance === 'undefined') return false;
       var voices = ss.getVoices();
       var ko = voices.filter(function (v) { return /^ko/i.test(String(v.lang).replace('_', '-')); })[0];
@@ -118,7 +118,7 @@
         ss.cancel();
         if (ss.paused) ss.resume();
         var u = new SpeechSynthesisUtterance(String(text).slice(0, 500));
-        u.lang = 'ko-KR'; u.rate = 0.9; u.volume = 1;
+        u.lang = 'ko-KR'; u.rate = rate > 0 ? rate : 0.9; u.volume = 1;
         if (ko) u.voice = ko;
         var started = false, ended = false;
         u.onstart = function () { started = true; cb('onNativeSpeech', { state: 'speaking' }); };
