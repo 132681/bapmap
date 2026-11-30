@@ -198,6 +198,23 @@ main{padding-top:14px;padding-bottom:28px}
 .live .extlink{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:10px;background:var(--dark);color:var(--ondark);font-weight:700;text-decoration:none;font-size:14px}
 .live button{min-height:36px;padding:0 12px;border-radius:10px;border:1.5px solid currentColor;background:transparent;font-size:14px}
 .sightcard .desc{font-size:16px;margin:14px 0 0}
+/* 내 숙소 설정 · 공유 */
+.wide{width:100%;justify-content:center;margin-top:10px}
+.setmap{position:relative;height:300px;border-radius:16px;overflow:hidden;margin-top:14px;background:var(--card)}
+#stmap{position:absolute;inset:0}
+.centerhouse{position:absolute;left:50%;top:50%;z-index:3;pointer-events:none;transform:translate(-50%,calc(-100% - 2px))}
+.centerhouse .khome{transform:none}
+.centerdot{position:absolute;left:50%;top:50%;z-index:2;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--yel);border:2px solid #15171c;pointer-events:none}
+.fl{display:block;font-weight:700;font-size:14px;margin:16px 0 6px}
+.tin{width:100%;min-height:52px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--sf);color:var(--ink);font:inherit;font-size:17px}
+.tin:focus{border-color:var(--blue);outline:0}
+textarea.tin{min-height:190px;font-size:14px;line-height:1.5;resize:vertical}
+.linkbox{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--card);font:13px/1.45 ui-monospace,Menlo,monospace;word-break:break-all;color:var(--mut)}
+.sh3{margin:22px 0 8px;font:800 17px/1.3 var(--h)}
+.qrimg{width:200px;max-width:60%;border-radius:12px;background:#fff;padding:8px;border:1px solid var(--line)}
+.stbtns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.stbtns button{justify-content:center;min-height:50px}
+.hostlink{display:block;width:100%;margin:-8px 0 20px;min-height:44px;border:0;background:none;color:var(--mut);font-size:14px;font-weight:600;text-decoration:underline}
 /* 언어 선택 */
 .langlist{display:grid;gap:8px;margin-top:16px}
 .langlist button{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:var(--sf);text-align:left;color:var(--ink)}
@@ -324,6 +341,10 @@ Object.assign(L.en,{home:'Home',speak:'Speak',more:'More',tFood:'Eat nearby',tSi
 Object.assign(L.ja,{home:'ホーム',speak:'話す',more:'その他',tFood:'近くで食べる',tSights:'観光する',tSpeak:'韓国語で話す',tSpeakS:'注文・質問を読み上げ',tStay:'宿に戻る',tStayS:'徒歩・タクシー',nPlaces:n=>`近くに${n}件`,nearH:'近くのお店',seeAll:'すべて見る',foodH:'近くのグルメ',sightsH:'近くの観光地',speakSub:'文をタップすると韓国語で読み上げます。画面を見せるだけでもOK。',atRest:'お店で',getAround:'移動するとき',lastOrder:'あなたの注文',emerg:'緊急',emergT:'警察 112 · 消防・救急 119 · 観光通訳 1330（24時間・多言語）',tools:'ツール',soon:'準備中',copy:'コピー',copied:'コピーしました',language:'言語',change:'変更',welcome:n=>`${n}へようこそ`,welcomeSub:'宿の周りのグルメ・観光・道案内。韓国語を代わりに話すボタンもあります。',noInstall:'アプリのインストール不要。このブラウザで使えます。',cont:'はじめる',forStaff:'お店の方へ',slow:'ゆっくり',bigger:'大きく',smaller:'小さく',mPhrase:'会話集',mPhraseS:'タップで再生',mSearch:'場所を探す',mSearchS:'住所・名前',mSubway:'地下鉄・T-money',mPharm:'薬局・病院',mMoney:'両替',mEvents:'近くのイベント',menuOk:'韓国語で注文'});
 Object.assign(L.zh,{home:'首页',speak:'说韩语',more:'更多',tFood:'附近美食',tSights:'去看景点',tSpeak:'替你说韩语',tSpeakS:'点餐、提问一键播放',tStay:'回住处',tStayS:'步行或打车',nPlaces:n=>`附近${n}家`,nearH:'离你最近',seeAll:'查看全部',foodH:'附近美食',sightsH:'附近景点',speakSub:'点一句话，手机会用韩语说出来。也可以直接出示画面。',atRest:'在餐厅',getAround:'出行',lastOrder:'你的订单',emerg:'紧急',emergT:'报警 112 · 火警·急救 119 · 旅游咨询 1330（24小时·多语种）',tools:'工具',soon:'即将推出',copy:'复制',copied:'已复制',language:'语言',change:'更改',welcome:n=>`欢迎入住 ${n}`,welcomeSub:'住处周边的美食、景点和路线，还有替你说韩语的按钮。',noInstall:'无需安装应用，直接在浏览器中使用。',cont:'开始',forStaff:'给店员看',slow:'慢速',bigger:'放大',smaller:'缩小',mPhrase:'常用语',mPhraseS:'点击播放',mSearch:'找地方',mSearchS:'地址或名称',mSubway:'地铁·T-money',mPharm:'药店·诊所',mMoney:'换钱',mEvents:'附近活动',menuOk:'用韩语点餐'});
 Object.assign(L.ko,{home:'홈',speak:'말하기',more:'더보기',tFood:'주변 맛집',tSights:'관광하기',tSpeak:'한국어로 말하기',tSpeakS:'주문·질문을 대신 말해줘요',tStay:'숙소로 가기',tStayS:'걷기 · 택시',nPlaces:n=>`주변 ${n}곳`,nearH:'가까운 맛집',seeAll:'전체 보기',foodH:'주변 맛집',sightsH:'주변 관광지',speakSub:'문장을 누르면 한국어로 말해줘요. 화면을 보여줘도 돼요.',atRest:'식당에서',getAround:'이동할 때',lastOrder:'내 주문',emerg:'긴급',emergT:'경찰 112 · 소방·구급 119 · 관광통역안내 1330 (24시간·다국어)',tools:'도구',soon:'준비 중',copy:'복사',copied:'복사됨',language:'언어',change:'변경',welcome:n=>`${n}에 오신 걸 환영해요`,welcomeSub:'숙소 주변 맛집·관광·길안내, 그리고 한국어를 대신 말해주는 버튼.',noInstall:'앱 설치 없이 이 브라우저에서 바로 써요.',cont:'시작하기',forStaff:'직원분께',slow:'천천히',bigger:'크게',smaller:'작게',mPhrase:'회화',mPhraseS:'누르면 재생',mSearch:'장소 찾기',mSearchS:'주소·이름',mSubway:'지하철·티머니',mPharm:'약국·병원',mMoney:'환전',mEvents:'주변 행사',menuOk:'한국어 주문 가능'});
+Object.assign(L.en,{setStay:'Set your stay',setSub:'Type the address, or tap “I’m at my stay now” when you are there.',stPh:'e.g. 방이동 102-15 · Lotte World Tower',hereNow:'I’m at my stay now',dragHint:'Move the map so the house sits on the entrance.',stName:'Name shown to guests',saveStay:'Save as my stay',shareH:'Share with your guests',shareSub:'Anyone who opens this link sees this place as “home”. Send it only to booked guests.',share:'Share',copyLink:'Copy link',copyMsg:'Copy message',qrH:'QR code for the room',msgH:'Message for guests',changeStay:'Change stay',shareStay:'Share with guests',hostSetup:'Host? Set up your stay and get a link for guests'});
+Object.assign(L.ja,{setStay:'宿を設定',setSub:'住所を入力するか、宿にいるときは「今、宿にいます」をタップ。',stPh:'例）방이동 102-15 · Lotte World Tower',hereNow:'今、宿にいます',dragHint:'家のマークが入口に来るよう地図を動かしてください。',stName:'ゲストに表示する名前',saveStay:'ここを宿に設定',shareH:'ゲストに共有',shareSub:'このリンクを開いた人には、この場所が「家」として表示されます。予約したゲストにだけ送ってください。',share:'共有',copyLink:'リンクをコピー',copyMsg:'文面をコピー',qrH:'部屋に貼るQRコード',msgH:'ゲストへのメッセージ',changeStay:'宿を変更',shareStay:'ゲストに共有',hostSetup:'ホストの方へ：宿を設定してゲスト用リンクを作る'});
+Object.assign(L.zh,{setStay:'设置住处',setSub:'输入地址，或在住处时点“我现在在住处”。',stPh:'例如：방이동 102-15 · Lotte World Tower',hereNow:'我现在在住处',dragHint:'移动地图，让房子图标对准入口。',stName:'显示给客人的名称',saveStay:'设为我的住处',shareH:'分享给客人',shareSub:'打开此链接的人会把这里显示为“家”。请只发给已预订的客人。',share:'分享',copyLink:'复制链接',copyMsg:'复制消息',qrH:'贴在房间的二维码',msgH:'给客人的消息',changeStay:'更改住处',shareStay:'分享给客人',hostSetup:'房东？设置住处并生成客人链接'});
+Object.assign(L.ko,{setStay:'내 숙소 설정',setSub:'주소를 입력하거나, 숙소에 있다면 "지금 여기가 숙소"를 누르세요.',stPh:'예) 방이동 102-15, 위례성대로2길 49',hereNow:'지금 여기가 숙소',dragHint:'지도를 움직여 집 표시를 건물 입구에 맞추세요.',stName:'게스트에게 보일 이름',saveStay:'여기를 숙소로 저장',shareH:'게스트에게 공유',shareSub:'이 링크를 연 사람에게는 이곳이 "집"으로 표시돼요. 예약한 게스트에게만 보내세요.',share:'공유하기',copyLink:'링크 복사',copyMsg:'문구 복사',qrH:'방에 붙일 QR코드',msgH:'게스트 안내 문구',changeStay:'숙소 바꾸기',shareStay:'게스트에게 공유',hostSetup:'호스트이신가요? 숙소를 설정하고 게스트용 링크 만들기'});
 const LANGINFO={en:['English','English'],ja:['日本語','Japanese'],zh:['简体中文','Chinese (Simplified)'],ko:['한국어','Korean']};
 const LANGSOON=['繁體中文','ไทย','Tiếng Việt','Español','Français'];
 const PH_GO=[
@@ -584,7 +605,7 @@ function kDraw(){
   const food=tab==='food',b=new K.maps.LatLngBounds();b.extend(LL(start));
   curRows.forEach((r,i)=>{const p=LL(r.x);if(i<15)b.extend(p);
     KOV.push(ov(KM,p,el('kpin'+(food?(r.x.live?'':' menu'):' s'),i+1,()=>openPlace(i)),2+(40-i)))});
-  KOV.push(ov(KM,LL(D.stay),homeEl('khome mini',openStay),1));  // 탭 화면에서는 작은 집 아이콘만 (번호 핀 아래)
+  KOV.push(ov(KM,LL(D.stay),homeEl('khome',openStay),1));  // 숙소 = 이름이 붙은 집 표시 (누르면 숙소 가는 길)
   KME=ov(KM,LL(start),meEl(),99,0.5);KOV.push(KME);
   KM.relayout();if(Date.now()<holdView){KM.setCenter(LL(start))}else if(curRows.length)KM.setBounds(b,40,30,30,30);else{KM.setCenter(LL(start));KM.setLevel(4)}
 }
@@ -859,6 +880,7 @@ function renderMore(){
   const mod=(attr,icon,t,sub,soon)=>`<button class="mod${soon?' soon':''}" type="button" ${soon?'disabled':attr}><span class="top">${icon}${soon?`<span class="tag">${esc(T('soon'))}</span>`:''}</span><span><b>${esc(t)}</b><small>${esc(sub)}</small></span></button>`;
   $('vMore').innerHTML=`<div class="vh"><h1>${esc(T('more'))}</h1></div>
   ${D.stayAddr?`<div class="staycard"><div class="lb"><span>${esc(STAY_NAME)} · 숙소 주소</span><button id="copyAddr" type="button">${esc(T('copy'))}</button></div><b lang="ko">${esc(D.stayAddr)}</b><span>${esc(D.stayAddrEn||(window.BapStay?BapStay.enAddr(D.stayAddr):rr(D.stayAddr)))}</span></div>`:''}
+  <div class="stbtns"><button class="ghost" type="button" data-setstay>${HOUSE_ICON}${esc(T('changeStay'))}</button><button class="ghost" type="button" data-sharestay>${SHARE_ICON}${esc(T('shareStay'))}</button></div>
   <div class="emer"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg></span><div><b>${esc(tFix('긴급',T('emerg')))}</b><span>${esc(T('emergT'))}</span></div></div>
   <div class="sec"><h2>${esc(T('tools'))}</h2></div>
   <div class="mods">
@@ -879,13 +901,111 @@ function openLang(first){
   <div class="langlist" id="langList" role="group" aria-label="Language">${LANGS.map(([k])=>`<button data-l="${k}" aria-pressed="${k===lang}"><span><b>${esc(LANGINFO[k][0])}</b><small>${esc(LANGINFO[k][1])}</small></span><span class="dot" aria-hidden="true"></span></button>`).join('')}</div>
   <div class="soonl">${LANGSOON.map(n=>`<span>${esc(n)} · ${esc(T('soon'))}</span>`).join('')}</div>
   ${first?`<div class="safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>${esc(T('noInstall'))}</span></div>`:''}
-  <button class="go navgo" data-langok style="width:100%;margin:16px 0 20px">${esc(T('cont'))}</button>`);
+  <button class="go navgo" data-langok style="width:100%;margin:16px 0 20px">${esc(T('cont'))}</button>${first?`<button class="hostlink" type="button" data-hostsetup>${esc(T('hostSetup'))}</button>`:''}`);
+}
+
+
+/* ---------- 내 숙소 설정: 주소 입력(또는 지금 위치) → 지도에 집 표시 → 저장 → 게스트에게 공유 ----------
+   서버 없음. 숙소는 링크(?s=…) 안에 담기고, 저장하면 이 휴대폰도 기억함 (stay.js) */
+const HOUSE_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>';
+const SHARE_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
+const PIN_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/></svg>';
+let SS=null,SM=null,stFound=[],stSeq=0;
+const kReady=()=>K?Promise.resolve(K):(NB&&NB.maps?NB.maps().then(k=>{K=k;return k}):Promise.reject('no'));
+const jibunOf=a=>a?`${a.region_3depth_name||''} ${a.mountain_yn==='Y'?'산 ':''}${a.main_address_no||''}${a.sub_address_no&&a.sub_address_no!=='0'?'-'+a.sub_address_no:''}`.trim():'';
+function openSetStay(){
+  stopWatch();SS=null;SM=null;stFound=[];
+  openSheet(`<div class="ph"><div><h2>${esc(T('setStay'))}</h2><p>${esc(T('setSub'))}</p></div><button class="x" data-close aria-label="Close">×</button></div>
+  <form class="qform" id="stform" autocomplete="off"><input id="stq" type="search" enterkeyhint="search" placeholder="${esc(T('stPh'))}" aria-label="${esc(T('address'))}"><button class="go navgo" type="submit">${esc(T('qGo'))}</button></form>
+  <button class="ghost wide" id="stHere" type="button">${PIN_ICON}${esc(T('hereNow'))}</button>
+  <div class="list qres" id="stres"></div>
+  <div id="stpick" hidden>
+    <div class="setmap"><div id="stmap"></div><span class="centerdot"></span><div class="centerhouse"><div class="khome big">${HOUSE_ICON}<span id="stHouse"></span></div></div></div>
+    <p class="note" style="margin-top:8px">${esc(T('dragHint'))}</p>
+    <div class="taxi"><span>${esc(T('address'))}</span><b id="stAddr" lang="ko"></b><small id="stEn"></small></div>
+    <label class="fl" for="stName">${esc(T('stName'))}</label><input class="tin" id="stName" maxlength="40" autocomplete="off" value="${esc(D.customStay?STAY_NAME:'')}" placeholder="My stay">
+    <button class="go" id="stSave" type="button" style="width:100%;margin:16px 0 22px">${HOUSE_ICON}${esc(T('saveStay'))}</button>
+  </div><div style="height:12px"></div>`);
+  $('stHouse').textContent=D.customStay?STAY_NAME:'My stay';
+}
+function stMsg(t){const r=$('stres');if(r)r.innerHTML=t?`<div class="empty">${esc(t)}</div>`:''}
+function stSearch(text){
+  text=String(text||'').trim().slice(0,80);if(!text)return;const seq=++stSeq;stMsg(T('loading'));
+  kReady().then(k=>{const svc=k.maps.services;
+    new svc.Geocoder().addressSearch(text,(d,st)=>{if(seq!==stSeq)return;
+      if(st===svc.Status.OK&&d.length){stFound=d.slice(0,5).map(r=>{const ra=r.road_address,ja=r.address;return {title:(ra&&ra.address_name)||r.address_name,sub:ja&&ra?ja.address_name:'',addr:(ra&&ra.address_name)||r.address_name,jibun:jibunOf(ja),lat:+r.y,lng:+r.x}});stList();return}
+      new svc.Places().keywordSearch(text,(p,s2)=>{if(seq!==stSeq)return;
+        stFound=s2===svc.Status.OK?p.slice(0,5).map(r=>({title:r.place_name,sub:r.road_address_name||r.address_name,addr:r.road_address_name||r.address_name,jibun:'',lat:+r.y,lng:+r.x})):[];stList()})})
+  },()=>stMsg(T('neterr')));
+}
+function stList(){const r=$('stres');if(!r)return;
+  r.innerHTML=stFound.length?stFound.map((f,i)=>`<button class="item" type="button" data-stf="${i}"><span class="num" style="background:#15171c">${i+1}</span><span><h3>${esc(f.title)}</h3><p>${esc(f.sub)}</p></span></button>`).join(''):`<div class="empty">${esc(T('qNone'))}</div>`}
+function stHere(){
+  if(!navigator.geolocation){stMsg(T('gpsfail'));return}
+  stMsg(T('finding'));
+  navigator.geolocation.getCurrentPosition(p=>{stMsg('');stPick({lat:p.coords.latitude,lng:p.coords.longitude})},
+    e=>stMsg(e&&e.code===1?T('denied').split(/[—,，、]/)[0]+' · '+T('permHint'):T('gpsfail').split(/[—,，、]/)[0]),{enableHighAccuracy:true,timeout:15000,maximumAge:0});
+}
+function stPick(f){
+  SS={lat:f.lat,lng:f.lng,addr:f.addr||'',jibun:f.jibun||''};
+  $('stres').innerHTML='';$('stpick').hidden=false;stShow();
+  kReady().then(k=>{const c=new k.maps.LatLng(SS.lat,SS.lng);
+    if(!SM){SM=new k.maps.Map($('stmap'),{center:c,level:2});let t=0;
+      k.maps.event.addListener(SM,'idle',()=>{clearTimeout(t);t=setTimeout(()=>{const ll=SM.getCenter();SS.lat=ll.getLat();SS.lng=ll.getLng();stRev()},250)})}
+    else{SM.relayout();SM.setCenter(c)}
+    setTimeout(()=>{if(SM){SM.relayout();SM.setCenter(c)}},120);
+    if(!SS.addr)stRev();
+  },()=>{});
+  setTimeout(()=>{const m=$('stpick');if(m)m.scrollIntoView({block:'start',behavior:'smooth'})},150);
+}
+function stRev(){kReady().then(k=>{new k.maps.services.Geocoder().coord2Address(SS.lng,SS.lat,(d,st)=>{
+  if(st!==k.maps.services.Status.OK||!d[0])return;const r=d[0];SS.addr=(r.road_address&&r.road_address.address_name)||r.address.address_name;SS.jibun=jibunOf(r.address);stShow()})})}
+function stShow(){const a=$('stAddr');if(!a||!SS)return;a.textContent=SS.addr||'…';$('stEn').textContent=SS.addr&&window.BapStay?BapStay.enAddr(SS.addr)+(SS.jibun?' · '+SS.jibun:''):''}
+function stSave(){
+  if(!SS||!window.BapStay)return;
+  const s=BapStay.norm({name:($('stName').value||'').trim()||'My stay',lat:SS.lat,lng:SS.lng,addr:SS.addr,jibun:SS.jibun,en:''});if(!s)return;
+  try{sessionStorage.setItem('bapmap-share','1')}catch(e){}
+  location.replace(location.pathname+'?s='+BapStay.pack(s));   // 새 숙소로 다시 열기 (이 휴대폰도 기억)
+}
+const curStay=()=>window.BapStay?BapStay.norm({name:STAY_NAME,lat:D.stay.lat,lng:D.stay.lng,addr:D.stayAddr||'',jibun:D.stayJibun||'',en:D.stayAddrEn||''}):null;
+function guestMsg(n,link){return `[EN] Welcome to ${n}! Nearby food with translated menus, one-tap ordering in Korean, and the walk back to ${n}. No app needed. Open the link and tap "Allow" for location:
+[中文] 欢迎入住${n}！附近美食（菜单已翻译）、一键用韩语点餐、回${n}的步行路线。无需安装App，打开链接并允许定位：
+[日本語] ${n}へようこそ！近くのグルメ（翻訳メニュー）、ワンタップ韓国語注文、${n}への帰り道。アプリ不要、リンクを開いて位置情報を「許可」：
+[한국어] ${n}에 오신 걸 환영해요! 근처 맛집, 한국어 주문, 숙소 가는 길 안내예요. 링크를 열고 위치 허용을 눌러 주세요:
+${link}`}
+let qrLib=null;
+const loadQr=()=>qrLib||(qrLib=new Promise((ok,no)=>{if(window.qrcode)return ok();const sc=document.createElement('script');sc.src='qrcode.js?v=1.4.4';sc.onload=()=>ok();sc.onerror=()=>{qrLib=null;no()};document.head.appendChild(sc)}));
+function copyText(text,btn){
+  const done=()=>{if(btn){const o=btn.innerHTML;btn.textContent=T('copied');setTimeout(()=>{btn.innerHTML=o},1500)}};
+  const fb=()=>{const ta=document.createElement('textarea');ta.value=text;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove()};
+  try{if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(done,fb);else fb()}catch(e){fb()}
+}
+function openShare(){
+  const s=curStay();if(!s)return;stopWatch();const link=BapStay.link(s);
+  openSheet(`<div class="ph"><div><h2>${esc(T('shareH'))}</h2><p>${esc(T('shareSub'))}</p></div><button class="x" data-close aria-label="Close">×</button></div>
+  <div class="taxi"><span>${HOUSE_ICON.replace('<svg','<svg style="width:14px;height:14px;vertical-align:-2px"')} ${esc(s.name)}</span><b lang="ko">${esc(s.addr||'')}</b><small>${esc(D.stayAddrEn||'')}</small></div>
+  <div class="linkbox" id="shLink">${esc(link)}</div>
+  <div class="speak" style="margin-top:10px">${navigator.share?`<button class="go" id="shShare" type="button">${SHARE_ICON}${esc(T('share'))}</button>`:''}<button class="ghost" id="shCopy" type="button" style="justify-content:center${navigator.share?'':';grid-column:1/-1'}">${esc(T('copyLink'))}</button><button class="ghost" data-setstay type="button" style="justify-content:center${navigator.share?'':';grid-column:1/-1'}">${esc(T('changeStay'))}</button></div>
+  <h3 class="sh3">${esc(T('msgH'))}</h3><textarea class="tin" id="shMsg" readonly aria-label="${esc(T('msgH'))}">${esc(guestMsg(s.name,link))}</textarea>
+  <button class="ghost wide" id="shCopyMsg" type="button">${esc(T('copyMsg'))}</button>
+  <h3 class="sh3">${esc(T('qrH'))}</h3><img class="qrimg" id="shQr" alt="QR">
+  <div style="height:24px"></div>`);
+  loadQr().then(()=>{try{const q=qrcode(0,'M');q.addData(link);q.make();const im=$('shQr');if(im)im.src=q.createDataURL(6,2)}catch(e){}},()=>{const im=$('shQr');if(im)im.remove()});
 }
 
 document.addEventListener('click',e=>{
   const t=e.target.closest('button,g[data-i]');if(!t)return;
   if(t.dataset.l){lang=t.dataset.l;try{localStorage.setItem('mg-lang',lang)}catch(_){}renderChrome();renderList();if(view==='speak')renderSpeak();if(view==='more')renderMore();if($('langList')){openLang(langFirst);return}if($('qform'))openSearch();else if($('sheet').classList.contains('on')&&cur&&!$('panel').querySelector('.phr'))renderMenu();if($('slip').classList.contains('on'))openSlip();return}
   if(t.dataset.go){setView(t.dataset.go);return}
+  if(t.hasAttribute('data-setstay')){openSetStay();return}
+  if(t.hasAttribute('data-sharestay')){openShare();return}
+  if(t.hasAttribute('data-hostsetup')){try{localStorage.setItem('mg-lang',lang)}catch(_){}openSetStay();return}
+  if(t.dataset.stf!==undefined){const f=stFound[+t.dataset.stf];if(f)stPick(f);return}
+  if(t.id==='stHere'){stHere();return}
+  if(t.id==='stSave'){stSave();return}
+  if(t.id==='shShare'){const s=curStay(),l=BapStay.link(s);try{navigator.share({title:s.name+' · BapMap',text:guestMsg(s.name,'').trim(),url:l}).catch(()=>{})}catch(_){}return}
+  if(t.id==='shCopy'){copyText($('shLink').textContent,t);return}
+  if(t.id==='shCopyMsg'){copyText($('shMsg').value,t);return}
   if(t.hasAttribute('data-stay')){openStay();return}
   if(t.hasAttribute('data-search')){openSearch();return}
   if(t.dataset.near!==undefined){openNear(+t.dataset.near);return}
@@ -917,7 +1037,9 @@ document.addEventListener('click',e=>{
   if(t.dataset.p!==undefined){const p=phraseList[+t.dataset.p];if(p)speak(p[0],t);return}
 });
 $('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
-document.addEventListener('submit',e=>{if(e.target.id==='qform'){e.preventDefault();const i=$('q');doSearch(i&&i.value);if(i)i.blur()}});
+document.addEventListener('input',e=>{if(e.target.id==='stName'){const h=$('stHouse');if(h)h.textContent=e.target.value.trim()||'My stay'}});
+document.addEventListener('submit',e=>{if(e.target.id==='stform'){e.preventDefault();const i=$('stq');stSearch(i&&i.value);if(i)i.blur();return}
+  if(e.target.id==='qform'){e.preventDefault();const i=$('q');doSearch(i&&i.value);if(i)i.blur()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')window.matgilBack()});
 $('start').addEventListener('change',e=>{
   sel=e.target.value;userPicked=sel!=='gps';
@@ -927,7 +1049,8 @@ $('start').addEventListener('change',e=>{
 if(!APP&&window.claude&&window.claude.use){window.claude.use('tts').then(t=>{tts=t},()=>{})}
 if(!APP&&'speechSynthesis' in window){try{speechSynthesis.getVoices()}catch(e){}}
 setView('home');renderList();setCompassUI();
-if(FIRST)openLang(true);
+let justSet=false;try{justSet=sessionStorage.getItem('bapmap-share')==='1';sessionStorage.removeItem('bapmap-share')}catch(e){}
+if(justSet)openShare();else if(FIRST)openLang(true);
 startCompass(false); // 안드로이드는 보통 바로 켜지고, 아이폰은 '방향' 버튼을 눌러야 켜짐
 if(APP){searchAround();locate();startMainWatch()} // GPS 를 기다리는 동안 숙소 주변부터 보여줌
 }
