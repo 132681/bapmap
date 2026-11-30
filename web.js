@@ -62,6 +62,8 @@
   window.MatgilWeb = {
     isApp: function () { return true; },
     hasKakaoKey: function () { return !!key; },
+    /** 카카오 지도 SDK (지도 그리기용). 키가 없거나 실패하면 reject */
+    maps: function () { return loadSdk(); },
 
     requestLocation: function () {
       if (!geoOK) return cb('onNativeLocation', { ok: false, error: 'unavailable' });
@@ -104,21 +106,39 @@
       });
     },
 
-    /** false 를 돌려주면 이 기기에 한국어 음성이 없음 → 화면만 보여주기 */
+    /** false 를 돌려주면 이 기기에 한국어 음성이 없음 → 화면만 보여주기
+     *  2.5초 안에 말하기가 시작되지 않으면 onNativeSpeech({state:'error', reason:'silent'}) */
     speak: function (text) {
       if (!ss || typeof SpeechSynthesisUtterance === 'undefined') return false;
       var voices = ss.getVoices();
-      var ko = voices.filter(function (v) { return /^ko/i.test(v.lang); })[0];
+      var ko = voices.filter(function (v) { return /^ko/i.test(String(v.lang).replace('_', '-')); })[0];
       if (voices.length && !ko) return false;
       try {
         ss.cancel();
+        if (ss.paused) ss.resume();
         var u = new SpeechSynthesisUtterance(String(text).slice(0, 500));
-        u.lang = 'ko-KR'; u.rate = 0.9;
+        u.lang = 'ko-KR'; u.rate = 0.9; u.volume = 1;
         if (ko) u.voice = ko;
-        u.onend = u.onerror = function () { cb('onNativeSpeech', { state: 'done' }); };
-        ss.speak(u);
+        var started = false, ended = false;
+        u.onstart = function () { started = true; cb('onNativeSpeech', { state: 'speaking' }); };
+        u.onend = function () { ended = true; cb('onNativeSpeech', { state: 'done' }); };
+        u.onerror = function (e) { ended = true; cb('onNativeSpeech', { state: 'error', reason: (e && e.error) || 'error' }); };
+        // 안드로이드 크롬은 cancel() 직후 바로 speak() 하면 무시하는 경우가 있어 잠깐 띄운다
+        setTimeout(function () { ss.speak(u); }, 80);
+        setTimeout(function () {
+          if (!started && !ended) { try { ss.cancel(); } catch (e) {} cb('onNativeSpeech', { state: 'error', reason: 'silent' }); }
+        }, 2500);
         return true;
       } catch (e) { return false; }
+    },
+    /** 카카오톡 등 앱 안 브라우저인지 (음성·위치가 막히는 경우가 많음) */
+    inApp: function () { return /KAKAOTALK|Instagram|FBAN|FBAV|NAVER\(inapp|Line\//i.test(navigator.userAgent); },
+    /** 앱 안 브라우저에서 기본 브라우저로 여는 주소 */
+    externalUrl: function () {
+      var here = location.href;
+      if (/KAKAOTALK/i.test(navigator.userAgent)) return 'kakaotalk://web/openExternal?url=' + encodeURIComponent(here);
+      if (/Line\//i.test(navigator.userAgent)) return here + (here.indexOf('?') < 0 ? '?' : '&') + 'openExternalBrowser=1';
+      return here;
     },
     stopSpeaking: function () { try { if (ss) ss.cancel(); } catch (e) {} },
 
