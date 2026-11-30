@@ -156,10 +156,10 @@ main{padding:16px max(5vw,16px) 80px}
 <script>
 {
 const L={
- en:{tag:'Food & sights near your stay',from:'Starting from',gps:'My location (GPS)',food:'Food',sights:'Sights',all:'All',bbq:'BBQ',korean:'Korean',street:'Street food',noodle:'Noodles',chicken:'Chicken',other:'Other',vegc:'Veggie options',walk:m=>`${m} min walk`,you:'You are here',rest:'Restaurant',sight:'Sight',hasMenu:'Menu & order',hours:'Hours',total:'Total',order:'Order in Korean',empty:'Tap + to add dishes',show:'Show this screen to the staff',play:'Speak in Korean',again:'Edit order',phr:'Useful phrases — tap to speak',spicy:'Spicy',veg:'Vegetarian',pork:'Contains pork',tip:'Tip',finding:'Finding your location…',gpsok:a=>a>0?`Location found (±${a} m)`:'Location found',denied:'Location permission is off — showing from your stay',gpsfail:'Could not get your location — showing from your stay',retry:'Try again',loading:'Searching nearby…',none:'Nothing found within walking distance.',nokey:'Showing recommended places only. Add a Kakao API key for all nearby restaurants.',neterr:'Could not load nearby places. Check your connection.',address:'Address',phone:'Phone',directions:'Directions',nomenu:'No translated menu yet. Point at the menu and use the phrases below.',taxi:'Taxi: say the destination',noteWeb:'Sample data for the Hongdae area. Restaurants and prices are illustrative; sights are real places.',noteApp:'Nearby places by Kakao Local. Places marked “Menu & order” have translated menus.',nosound:'Korean voice is not installed on this phone — show the screen instead.',install:'Install Korean voice',speaking:'Speaking…'},
- ja:{tag:'宿の近くのグルメと観光',from:'出発地',gps:'現在地（GPS）',food:'グルメ',sights:'観光',all:'すべて',bbq:'焼肉',korean:'韓国料理',street:'屋台料理',noodle:'麺類',chicken:'チキン',other:'その他',vegc:'ベジ対応',walk:m=>`徒歩${m}分`,you:'現在地',rest:'お店',sight:'観光地',hasMenu:'メニュー・注文',hours:'営業時間',total:'合計',order:'韓国語で注文',empty:'＋で料理を追加',show:'この画面をお店の人に見せてください',play:'韓国語で話す',again:'注文を編集',phr:'便利なフレーズ（タップで再生）',spicy:'辛い',veg:'ベジタリアン',pork:'豚肉入り',tip:'ヒント',finding:'現在地を取得中…',gpsok:a=>a>0?`現在地を取得（±${a} m）`:'現在地を取得',denied:'位置情報がオフです。宿を基準に表示します',gpsfail:'現在地を取得できません。宿を基準に表示します',retry:'再試行',loading:'周辺を検索中…',none:'徒歩圏内に見つかりませんでした。',nokey:'おすすめのみ表示中。Kakao APIキーを設定すると周辺の全店舗を表示します。',neterr:'周辺情報を読み込めません。通信を確認してください。',address:'住所',phone:'電話',directions:'道案内',nomenu:'翻訳メニューはまだありません。メニューを指さして下のフレーズを使いましょう。',taxi:'タクシー：行き先を伝える',noteWeb:'弘大エリアのサンプルデータです。店名・価格は例示、観光地は実在の場所です。',noteApp:'周辺情報：Kakao Local。「メニュー・注文」の店は翻訳メニューがあります。',nosound:'この端末に韓国語音声がありません。画面を見せてください。',install:'韓国語音声をインストール',speaking:'再生中…'},
- zh:{tag:'住处附近的美食与景点',from:'出发地点',gps:'我的位置（GPS）',food:'美食',sights:'景点',all:'全部',bbq:'烤肉',korean:'韩餐',street:'小吃',noodle:'面食',chicken:'炸鸡',other:'其他',vegc:'有素食',walk:m=>`步行${m}分钟`,you:'你的位置',rest:'餐厅',sight:'景点',hasMenu:'菜单·点餐',hours:'营业时间',total:'合计',order:'用韩语点餐',empty:'点 + 添加菜品',show:'请把这个画面给店员看',play:'用韩语说出来',again:'修改订单',phr:'常用语（点击播放）',spicy:'辣',veg:'素食',pork:'含猪肉',tip:'提示',finding:'正在获取位置…',gpsok:a=>a>0?`已定位（±${a} 米）`:'已定位',denied:'定位权限已关闭，以住处为基准显示',gpsfail:'无法获取位置，以住处为基准显示',retry:'重试',loading:'正在搜索附近…',none:'步行范围内没有找到。',nokey:'目前只显示推荐地点。设置 Kakao API 密钥后可显示附近所有餐厅。',neterr:'无法加载附近信息，请检查网络。',address:'地址',phone:'电话',directions:'导航',nomenu:'暂无翻译菜单。指着菜单并使用下面的短句吧。',taxi:'出租车：说出目的地',noteWeb:'弘大地区示例数据。餐厅与价格仅为示例，景点为真实地点。',noteApp:'附近信息来自 Kakao Local。标有“菜单·点餐”的店铺有翻译菜单。',nosound:'此手机未安装韩语语音，请直接出示画面。',install:'安装韩语语音',speaking:'播放中…'},
- ko:{tag:'숙소 근처 맛집과 관광',from:'출발 위치',gps:'내 위치 (GPS)',food:'맛집',sights:'관광',all:'전체',bbq:'고기구이',korean:'한식',street:'분식',noodle:'면',chicken:'치킨',other:'기타',vegc:'채식 가능',walk:m=>`도보 ${m}분`,you:'현재 위치',rest:'맛집',sight:'관광지',hasMenu:'메뉴·주문',hours:'영업시간',total:'합계',order:'한국어로 주문하기',empty:'+ 를 눌러 메뉴를 담으세요',show:'이 화면을 직원에게 보여주세요',play:'한국어로 말하기',again:'주문 수정',phr:'자주 쓰는 말 (누르면 재생)',spicy:'매움',veg:'채식',pork:'돼지고기',tip:'팁',finding:'현재 위치 찾는 중…',gpsok:a=>a>0?`위치 확인 (±${a} m)`:'위치 확인',denied:'위치 권한이 꺼져 있어 숙소 기준으로 보여드려요',gpsfail:'위치를 못 찾아 숙소 기준으로 보여드려요',retry:'다시 시도',loading:'주변 검색 중…',none:'걸어갈 거리에 결과가 없어요.',nokey:'추천 장소만 표시 중. 카카오 API 키를 넣으면 주변 전체 맛집이 나와요.',neterr:'주변 정보를 불러오지 못했어요. 인터넷 연결을 확인하세요.',address:'주소',phone:'전화',directions:'길찾기',nomenu:'번역 메뉴가 아직 없어요. 메뉴판을 가리키며 아래 문장을 쓰세요.',taxi:'택시: 목적지 말하기',noteWeb:'홍대 지역 샘플 데이터입니다. 식당·가격은 예시이며 관광지는 실제 장소입니다.',noteApp:'주변 정보: 카카오 로컬. "메뉴·주문" 표시가 있는 곳은 번역 메뉴가 있어요.',nosound:'이 휴대폰에 한국어 음성이 없어요. 화면을 보여주세요.',install:'한국어 음성 설치',speaking:'말하는 중…'}};
+ en:{tag:'Food & sights near your stay',from:'Starting from',gps:'My location (GPS)',food:'Food',sights:'Sights',all:'All',bbq:'BBQ',korean:'Korean',street:'Street food',noodle:'Noodles',chicken:'Chicken',other:'Other',vegc:'Veggie options',walk:m=>`${m} min walk`,you:'You are here',rest:'Restaurant',sight:'Sight',hasMenu:'Menu & order',hours:'Hours',total:'Total',order:'Order in Korean',empty:'Tap + to add dishes',show:'Show this screen to the staff',play:'Speak in Korean',again:'Edit order',phr:'Useful phrases — tap to speak',spicy:'Spicy',veg:'Vegetarian',pork:'Contains pork',tip:'Tip',finding:'Finding your location…',gpsok:a=>a>0?`Location found (±${a} m)`:'Location found',denied:'Location permission is off — showing from your stay',gpsfail:'Could not get your location — showing from your stay',retry:'Try again',loading:'Searching nearby…',none:'Nothing found within walking distance.',nokey:'Showing recommended places only. Add a Kakao API key for all nearby restaurants.',neterr:'Could not load nearby places. Check your connection.',address:'Address',phone:'Phone',directions:'Directions',nomenu:'No translated menu yet. Point at the menu and use the phrases below.',taxi:'Taxi: say the destination',noteWeb:'Sample data for the Hongdae area. Restaurants and prices are illustrative; sights are real places.',noteApp:'Nearby places by Kakao Local. Places marked “Menu & order” have translated menus.',nosound:'Korean voice is not installed on this phone — show the screen instead.',install:'Install Korean voice',speaking:'Speaking…',common:'Order from common dishes',commonNote:'Typical dishes at this kind of restaurant. Prices vary — check the menu on the wall or table.',items:n=>`${n} item${n>1?'s':''}`},
+ ja:{tag:'宿の近くのグルメと観光',from:'出発地',gps:'現在地（GPS）',food:'グルメ',sights:'観光',all:'すべて',bbq:'焼肉',korean:'韓国料理',street:'屋台料理',noodle:'麺類',chicken:'チキン',other:'その他',vegc:'ベジ対応',walk:m=>`徒歩${m}分`,you:'現在地',rest:'お店',sight:'観光地',hasMenu:'メニュー・注文',hours:'営業時間',total:'合計',order:'韓国語で注文',empty:'＋で料理を追加',show:'この画面をお店の人に見せてください',play:'韓国語で話す',again:'注文を編集',phr:'便利なフレーズ（タップで再生）',spicy:'辛い',veg:'ベジタリアン',pork:'豚肉入り',tip:'ヒント',finding:'現在地を取得中…',gpsok:a=>a>0?`現在地を取得（±${a} m）`:'現在地を取得',denied:'位置情報がオフです。宿を基準に表示します',gpsfail:'現在地を取得できません。宿を基準に表示します',retry:'再試行',loading:'周辺を検索中…',none:'徒歩圏内に見つかりませんでした。',nokey:'おすすめのみ表示中。Kakao APIキーを設定すると周辺の全店舗を表示します。',neterr:'周辺情報を読み込めません。通信を確認してください。',address:'住所',phone:'電話',directions:'道案内',nomenu:'翻訳メニューはまだありません。メニューを指さして下のフレーズを使いましょう。',taxi:'タクシー：行き先を伝える',noteWeb:'弘大エリアのサンプルデータです。店名・価格は例示、観光地は実在の場所です。',noteApp:'周辺情報：Kakao Local。「メニュー・注文」の店は翻訳メニューがあります。',nosound:'この端末に韓国語音声がありません。画面を見せてください。',install:'韓国語音声をインストール',speaking:'再生中…',common:'定番メニューで注文',commonNote:'この種類のお店の定番料理です。価格は店によって違うので、店内のメニューで確認してください。',items:n=>`${n}品`},
+ zh:{tag:'住处附近的美食与景点',from:'出发地点',gps:'我的位置（GPS）',food:'美食',sights:'景点',all:'全部',bbq:'烤肉',korean:'韩餐',street:'小吃',noodle:'面食',chicken:'炸鸡',other:'其他',vegc:'有素食',walk:m=>`步行${m}分钟`,you:'你的位置',rest:'餐厅',sight:'景点',hasMenu:'菜单·点餐',hours:'营业时间',total:'合计',order:'用韩语点餐',empty:'点 + 添加菜品',show:'请把这个画面给店员看',play:'用韩语说出来',again:'修改订单',phr:'常用语（点击播放）',spicy:'辣',veg:'素食',pork:'含猪肉',tip:'提示',finding:'正在获取位置…',gpsok:a=>a>0?`已定位（±${a} 米）`:'已定位',denied:'定位权限已关闭，以住处为基准显示',gpsfail:'无法获取位置，以住处为基准显示',retry:'重试',loading:'正在搜索附近…',none:'步行范围内没有找到。',nokey:'目前只显示推荐地点。设置 Kakao API 密钥后可显示附近所有餐厅。',neterr:'无法加载附近信息，请检查网络。',address:'地址',phone:'电话',directions:'导航',nomenu:'暂无翻译菜单。指着菜单并使用下面的短句吧。',taxi:'出租车：说出目的地',noteWeb:'弘大地区示例数据。餐厅与价格仅为示例，景点为真实地点。',noteApp:'附近信息来自 Kakao Local。标有“菜单·点餐”的店铺有翻译菜单。',nosound:'此手机未安装韩语语音，请直接出示画面。',install:'安装韩语语音',speaking:'播放中…',common:'用常见菜单点餐',commonNote:'这类餐厅的常见菜品。价格因店而异，请看店内菜单。',items:n=>`${n}份`},
+ ko:{tag:'숙소 근처 맛집과 관광',from:'출발 위치',gps:'내 위치 (GPS)',food:'맛집',sights:'관광',all:'전체',bbq:'고기구이',korean:'한식',street:'분식',noodle:'면',chicken:'치킨',other:'기타',vegc:'채식 가능',walk:m=>`도보 ${m}분`,you:'현재 위치',rest:'맛집',sight:'관광지',hasMenu:'메뉴·주문',hours:'영업시간',total:'합계',order:'한국어로 주문하기',empty:'+ 를 눌러 메뉴를 담으세요',show:'이 화면을 직원에게 보여주세요',play:'한국어로 말하기',again:'주문 수정',phr:'자주 쓰는 말 (누르면 재생)',spicy:'매움',veg:'채식',pork:'돼지고기',tip:'팁',finding:'현재 위치 찾는 중…',gpsok:a=>a>0?`위치 확인 (±${a} m)`:'위치 확인',denied:'위치 권한이 꺼져 있어 숙소 기준으로 보여드려요',gpsfail:'위치를 못 찾아 숙소 기준으로 보여드려요',retry:'다시 시도',loading:'주변 검색 중…',none:'걸어갈 거리에 결과가 없어요.',nokey:'추천 장소만 표시 중. 카카오 API 키를 넣으면 주변 전체 맛집이 나와요.',neterr:'주변 정보를 불러오지 못했어요. 인터넷 연결을 확인하세요.',address:'주소',phone:'전화',directions:'길찾기',nomenu:'번역 메뉴가 아직 없어요. 메뉴판을 가리키며 아래 문장을 쓰세요.',taxi:'택시: 목적지 말하기',noteWeb:'홍대 지역 샘플 데이터입니다. 식당·가격은 예시이며 관광지는 실제 장소입니다.',noteApp:'주변 정보: 카카오 로컬. "메뉴·주문" 표시가 있는 곳은 번역 메뉴가 있어요.',nosound:'이 휴대폰에 한국어 음성이 없어요. 화면을 보여주세요.',install:'한국어 음성 설치',speaking:'말하는 중…',common:'기본 메뉴로 주문하기',commonNote:'이런 식당에 흔히 있는 메뉴예요. 가격은 식당마다 달라서 가게 메뉴판을 확인하세요.',items:n=>`${n}개`}};
 const LANGS=[['en','EN'],['ja','日本語'],['zh','中文'],['ko','한국어']];
 const U={인분:['serving','servings','人前','人份'],그릇:['bowl','bowls','杯','碗'],접시:['plate','plates','皿','盘'],병:['bottle','bottles','本','瓶'],잔:['glass','glasses','杯','杯'],개:['piece','pieces','個','个'],줄:['roll','rolls','本','条'],마리:['whole','whole','羽','只'],장:['order','orders','枚','张']};
 // 카카오 업종(두 번째 단계) 번역
@@ -184,6 +184,16 @@ const PH_POINT=[
  ['두 명이에요.',{en:'Table for two.',ja:'二人です。',zh:'两位。',ko:'2명'}],
  ...PH_ORDER.slice(1)];
 const CATS=['all','bbq','korean','street','noodle','chicken','other','vegc'];
+// 카카오에서 찾은 일반 식당용 업종별 기본 메뉴 (가격 없음)
+const g=(ko,en,ja,zh,u,o={})=>({ko,n:{en,ja,zh,ko},p:0,u,...o});
+const RICE=g('공기밥','Steamed rice','ご飯','米饭','그릇',{veg:1}),SOJU=g('소주','Soju','焼酎','烧酒','병',{veg:1}),BEER=g('맥주','Beer','ビール','啤酒','병',{veg:1}),
+ COKE=g('콜라','Coke','コーラ','可乐','병',{veg:1}),DOEN=g('된장찌개','Soybean paste stew','テンジャンチゲ','大酱汤','그릇',{hot:1}),NAENG=g('물냉면','Cold buckwheat noodles','水冷麺','水冷面','그릇');
+const GENERIC={
+ bbq:[g('삼겹살','Pork belly','サムギョプサル（豚バラ）','五花肉','인분',{pork:1}),g('목살','Pork neck','豚肩ロース','猪颈肉','인분',{pork:1}),g('돼지갈비','Marinated pork ribs','テジカルビ（味付け豚カルビ）','调味猪排骨','인분',{pork:1}),g('소갈비살','Beef rib meat','牛カルビ','牛肋条','인분'),DOEN,NAENG,RICE,SOJU,BEER,COKE],
+ korean:[g('김치찌개','Kimchi stew','キムチチゲ','泡菜汤','그릇',{hot:1,pork:1}),DOEN,g('순두부찌개','Soft tofu stew','スンドゥブチゲ','嫩豆腐汤','그릇',{hot:2}),g('제육볶음','Spicy stir-fried pork','チェユクポックム（豚肉炒め）','辣炒猪肉','인분',{hot:2,pork:1}),g('불고기','Bulgogi (marinated beef)','プルコギ','烤牛肉','인분'),g('비빔밥','Bibimbap','ビビンバ','拌饭','그릇',{hot:1}),RICE,SOJU,BEER],
+ street:[g('떡볶이','Spicy rice cakes','トッポッキ','辣炒年糕','인분',{hot:2}),g('순대','Korean blood sausage','スンデ','米肠','인분',{pork:1}),g('모둠튀김','Assorted fritters','天ぷら盛り合わせ','炸物拼盘','접시'),g('김밥','Gimbap roll','キンパ','紫菜包饭','줄'),g('라면','Ramyeon','ラーメン','拉面','그릇',{hot:1}),g('어묵','Fish cake skewer','おでん（練り物）','鱼糕串','개')],
+ noodle:[g('칼국수','Knife-cut noodle soup','カルグクス','刀切面','그릇'),NAENG,g('비빔냉면','Spicy cold noodles','ビビン冷麺','拌冷面','그릇',{hot:2}),g('만두','Dumplings','マンドゥ（餃子）','饺子','접시',{pork:1}),RICE],
+ chicken:[g('후라이드치킨','Fried chicken','フライドチキン','原味炸鸡','마리'),g('양념치킨','Sweet & spicy chicken','ヤンニョムチキン','调味炸鸡','마리',{hot:1}),g('반반치킨','Half & half chicken','ハーフ＆ハーフ','半半炸鸡','마리',{hot:1}),g('감자튀김','French fries','フライドポテト','薯条','접시',{veg:1}),g('생맥주','Draft beer','生ビール','生啤','잔',{veg:1}),COKE]};
 
 const D=window.MATGIL_DATA||{stay:{id:'home',lat:37.558,lng:126.9225,n:{en:'My stay',ja:'宿',zh:'住处',ko:'숙소'}},landmarks:[],restaurants:[],sights:[]};
 // 안드로이드 앱이면 window.Android, 웹사이트면 web.js 의 window.MatgilWeb
@@ -220,7 +230,7 @@ function sentence(items){
 function kcat(c){if(/육류|고기|곱창|갈비|삼겹|막창/.test(c))return'bbq';if(/치킨/.test(c))return'chicken';if(/분식/.test(c))return'street';if(/국수|칼국수|냉면|국밥|면/.test(c))return c.includes('한식')||c.includes('국수')?'noodle':'other';if(/한식/.test(c))return'korean';return'other'}
 function ksub(c){const seg=String(c||'').split('>').map(s=>s.trim()).filter(Boolean),k=seg[1]||'',last=seg[seg.length-1]||'';
   const tr=KC[k]?(lang==='ko'?k:KC[k][{en:0,ja:1,zh:2}[lang]]):k;return tr&&tr!==last?`${tr} · ${last}`:(tr||last)}
-function fromLive(it,kind){return{live:true,ko:it.name,cat:kcat(it.category),sub:it.category,lat:+it.lat,lng:+it.lng,addr:it.address,phone:it.phone,url:it.url,kind}}
+function fromLive(it,kind){return{live:true,id:'k'+it.id,ko:it.name,cat:kcat(it.category),sub:it.category,lat:+it.lat,lng:+it.lng,addr:it.address,phone:it.phone,url:it.url,kind}}
 
 /* ---------- 음성 ---------- */
 function liveEl(){return document.querySelector('.slip.on .live')||document.querySelector('.sheet.on .live')}
@@ -240,23 +250,31 @@ function speak(text,btn){
 window.onNativeSpeech=({state})=>{if(state==='done'||state==='error')speakDone()};
 
 /* ---------- 위치 · 주변 검색 (앱) ---------- */
+let lastCenter=null,watchdog=0,userPicked=false;
 function searchAround(){
   if(!APP||!HASKEY)return;
+  if(lastCenter&&dist(lastCenter,start)<30&&!LIVEERR.FD6&&(LOADING.FD6||LIVE.FD6))return; // 같은 위치는 다시 검색하지 않음
+  lastCenter={lat:start.lat,lng:start.lng};
   for(const [c,r] of [['FD6',FOOD_R],['AT4',SIGHT_R]]){LOADING[c]=true;LIVEERR[c]='';try{NB.searchNearby(start.lat,start.lng,r,c)}catch(e){LOADING[c]=false}}
   renderList();
 }
 window.onNativePlaces=res=>{
   if(!res||!LIVE.hasOwnProperty(res.category))return;
+  if(res.center&&lastCenter&&dist(res.center,lastCenter)>30)return; // 예전 위치의 늦은 결과는 버림
   LOADING[res.category]=false;
   if(res.ok){LIVE[res.category]=(res.items||[]).map(it=>fromLive(it,res.category))}else{LIVEERR[res.category]=res.error||'error'}
   renderList();
 };
 window.onNativeLocation=res=>{
-  if(res&&res.ok){GPS.lat=res.lat;GPS.lng=res.lng;gpsAcc=Math.round(res.acc);gpsState='ok';if(sel==='gps'){start=GPS}}
+  clearTimeout(watchdog);
+  if(res&&res.ok){GPS.lat=res.lat;GPS.lng=res.lng;gpsAcc=Math.round(res.acc);gpsState='ok';if(sel==='gps'||!userPicked){sel='gps';start=GPS}}
   else{gpsState=res&&res.error==='denied'?'denied':'fail';if(sel==='gps'){sel=D.stay.id;start=D.stay}}
   renderChrome();searchAround();
 };
-function locate(){if(!APP)return;gpsState='finding';sel='gps';renderChrome();try{NB.requestLocation()}catch(e){window.onNativeLocation({ok:false})}}
+function locate(){if(!APP)return;gpsState='finding';sel='gps';userPicked=false;renderChrome();
+  // 위치 허용 창에 답하지 않거나 GPS 가 오래 걸리면 15초 뒤 숙소 기준으로 (나중에 위치가 오면 자동 전환)
+  clearTimeout(watchdog);watchdog=setTimeout(()=>{if(gpsState==='finding')window.onNativeLocation({ok:false,error:'timeout'})},15000);
+  try{NB.requestLocation()}catch(e){window.onNativeLocation({ok:false})}}
 
 /* ---------- 화면 ---------- */
 function renderChrome(){
@@ -334,13 +352,13 @@ function dirLinks(x){
   const a=[[httpsOnly(x.url),'Kakao Map'],[`https://map.naver.com/p/search/${q}`,'Naver Map'],[`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ll)}`,'Google Maps']].filter(l=>l[0]);
   return `<div class="links" aria-label="${esc(T('directions'))}">${a.map(([u,t])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`).join('')}</div>`;
 }
-let phraseList=PH_ORDER;
+let phraseList=PH_ORDER,liveSel=null;
 function openPlace(i){
   const r=curRows[i];if(!r)return;const {x,m}=r;
   if(x.live){
     phraseList=[[`${x.ko}까지 가 주세요.`,{en:T('taxi'),ja:T('taxi'),zh:T('taxi'),ko:T('taxi')}]].concat(x.kind==='FD6'?PH_POINT:[]);
-    openSheet(`${head(x,m,esc(ksub(x.sub))+' · ')}<div class="info">${x.addr?`<div><span>${esc(T('address'))}</span><span>${esc(x.addr)}</span></div>`:''}${x.phone?`<div><span>${esc(T('phone'))}</span><span>${esc(x.phone)}</span></div>`:''}</div>${dirLinks(x)}${x.kind==='FD6'?`<p class="hint">${esc(T('nomenu'))}</p>`:''}${phrases(phraseList)}<div style="height:20px"></div>`);
-    return;
+    openSheet(`${head(x,m,esc(ksub(x.sub))+' · ')}<div class="info">${x.addr?`<div><span>${esc(T('address'))}</span><span>${esc(x.addr)}</span></div>`:''}${x.phone?`<div><span>${esc(T('phone'))}</span><span>${esc(x.phone)}</span></div>`:''}</div>${dirLinks(x)}${x.kind==='FD6'?(GENERIC[x.cat]?`<button class="go" data-generic style="width:100%;margin-top:6px">${esc(T('common'))}</button>`:`<p class="hint">${esc(T('nomenu'))}</p>`):''}${phrases(phraseList)}<div style="height:20px"></div>`);
+    liveSel={x,m};return;
   }
   if(tab==='sights'){
     phraseList=[[`${x.ko}까지 가 주세요.`,{en:T('taxi'),ja:T('taxi'),zh:T('taxi'),ko:T('taxi')}]];
@@ -353,11 +371,11 @@ function renderMenu(m){
   const x=cur,c=carts[x.id];m=m??dist(start,x);
   const total=x.menu.reduce((s,d,j)=>s+(c[j]||0)*d.p,0),n=Object.values(c).reduce((a,b)=>a+b,0);
   const sc=$('panel').scrollTop;
-  $('panel').innerHTML=`${head(x,m,`${esc(T(x.cat))} · ${esc(T('hours'))} ${esc(x.h)} · `)}
+  $('panel').innerHTML=`${x.generic?head(x,m,esc(ksub(x.sub))+' · ')+`<p class="hint">${esc(T('commonNote'))}</p>`:head(x,m,`${esc(T(x.cat))} · ${esc(T('hours'))} ${esc(x.h)} · `)}
   ${x.menu.map((d,j)=>`<div class="dish"><div><h4>${lang==='ko'?esc(d.ko):esc(nm(d))}</h4><div class="ko">${lang==='ko'?'':`<b>${esc(d.ko)}</b> · `}${esc(uLoc(1,d.u))}</div><div class="badges">${d.hot?`<span class="bd hot">${esc(T('spicy'))}${d.hot>1?' ++':''}</span>`:''}${d.veg?`<span class="bd veg">${esc(T('veg'))}</span>`:''}${d.pork?`<span class="bd">${esc(T('pork'))}</span>`:''}</div></div>
-  <div><div class="price">${won(d.p)}</div><div class="step"><button data-m="${j}" data-d="-1" aria-label="−">−</button><output>${c[j]||0}</output><button data-m="${j}" data-d="1" aria-label="+">+</button></div></div></div>`).join('')}
+  <div><div class="price">${d.p?won(d.p):''}</div><div class="step"><button data-m="${j}" data-d="-1" aria-label="−">−</button><output>${c[j]||0}</output><button data-m="${j}" data-d="1" aria-label="+">+</button></div></div></div>`).join('')}
   ${dirLinks(x)}
-  <div class="bar"><div class="tot">${esc(n?T('total'):T('empty'))}<b>${n?won(total):''}</b></div><button class="go" id="goOrder"${n?'':' disabled'}>${esc(T('order'))}</button></div>`;
+  <div class="bar"><div class="tot">${esc(n?(total?T('total'):''):T('empty'))}<b>${n?(total?won(total):esc(T('items')(n))):''}</b></div><button class="go" id="goOrder"${n?'':' disabled'}>${esc(T('order'))}</button></div>`;
   $('panel').scrollTop=sc;
 }
 function openSlip(){
@@ -382,20 +400,21 @@ document.addEventListener('click',e=>{
   if(t.hasAttribute('data-retry')){locate();return}
   if(t.hasAttribute('data-install')){try{NB.installKoreanVoice()}catch(_){}return}
   if(t.id==='goOrder'){openSlip();return}
+  if(t.hasAttribute('data-generic')&&liveSel){const {x,m}=liveSel;cur={...x,id:'g'+x.id,menu:GENERIC[x.cat],generic:true};carts[cur.id]=carts[cur.id]||{};renderMenu(m);$('panel').scrollTop=0;return}
   if(t.id==='sayBtn'){speak($('koSay').textContent,t);return}
   if(t.dataset.p!==undefined){const p=phraseList[+t.dataset.p];if(p)speak(p[0],t);return}
 });
 $('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')window.matgilBack()});
 $('start').addEventListener('change',e=>{
-  sel=e.target.value;
+  sel=e.target.value;userPicked=sel!=='gps';
   if(sel==='gps'){if(gpsState==='ok'){start=GPS;searchAround();renderList()}else locate();return}
   start=STARTS.find(s=>s.id===sel)||D.stay;renderChrome();searchAround();renderList();
 });
 if(!APP&&window.claude&&window.claude.use){window.claude.use('tts').then(t=>{tts=t},()=>{})}
 if(!APP&&'speechSynthesis' in window){try{speechSynthesis.getVoices()}catch(e){}}
 renderChrome();renderList();
-if(APP)locate();
+if(APP){searchAround();locate()} // GPS 를 기다리는 동안 숙소 주변부터 보여줌
 }
 </script>
 </body>

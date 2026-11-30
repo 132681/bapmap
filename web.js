@@ -80,7 +80,8 @@
       if (['FD6', 'AT4', 'CE7'].indexOf(category) < 0) return;
       loadSdk().then(function (kakao) {
         var svc = kakao.maps.services, items = [], pages = 0;
-        var finish = function () { cb('onNativePlaces', { ok: true, category: category, items: items }); };
+        var center = { lat: lat, lng: lng };
+        var finish = function () { cb('onNativePlaces', { ok: true, category: category, items: items, center: center }); };
         new svc.Places().categorySearch(category, function (data, status, pg) {
           if (status === svc.Status.OK) {
             data.forEach(function (d) { items.push(toItem(d)); });
@@ -91,7 +92,7 @@
           } else if (items.length) {
             finish();
           } else {
-            cb('onNativePlaces', { ok: false, category: category, error: 'network' });
+            cb('onNativePlaces', { ok: false, category: category, error: 'network', center: center });
           }
         }, {
           location: new kakao.maps.LatLng(lat, lng),
