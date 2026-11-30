@@ -134,7 +134,8 @@ main{padding:16px max(5vw,16px) 80px}
 .homebtn svg{width:18px;height:18px;color:var(--yel)}.fig:not(.k) .homebtn{display:none}
 .khome{position:relative;display:flex;align-items:center;gap:6px;padding:6px 12px 6px 8px;border-radius:22px;background:#1e3a5f;color:#fff;border:3px solid var(--yel);font:700 15px "Noto Sans KR",sans-serif;box-shadow:0 3px 10px rgba(0,0,0,.4);white-space:nowrap;cursor:pointer;transform:translateY(-10px)}
 .khome::after{content:"";position:absolute;left:50%;bottom:-11px;margin-left:-8px;border:8px solid transparent;border-top-color:var(--yel);border-bottom:0}
-.khome svg{width:22px;height:22px;color:var(--yel)}.khome.big{font-size:19px;padding:9px 18px 9px 12px}.khome.big svg{width:30px;height:30px}
+.khome svg{width:22px;height:22px;color:var(--yel)}
+.khome.mini{padding:4px;border-width:2px;border-radius:50%;transform:translateY(-6px)}.khome.mini span{display:none}.khome.mini svg{width:18px;height:18px}.khome.mini::after{bottom:-8px;margin-left:-5px;border-width:6px}.khome.big{font-size:19px;padding:9px 18px 9px 12px}.khome.big svg{width:30px;height:30px}
 @media(prefers-reduced-motion:no-preference){.khome.big{animation:pulse 1.6s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(255,207,63,.35),0 3px 10px rgba(0,0,0,.4)}}}
 .taxi{margin:14px 0 0;padding:14px 16px;border-radius:14px;background:var(--card)}.taxi span{display:block;font-size:13px;color:var(--mut)}
 .taxi b{display:block;font-size:24px;line-height:1.3;margin-top:4px;word-break:keep-all}.taxi small{color:var(--mut);font-size:15px}
@@ -157,8 +158,8 @@ main{padding:16px max(5vw,16px) 80px}
 @media(max-width:600px){.brand b{font-size:32px}.panel{padding:16px 16px 0}.item{grid-template-columns:36px minmax(0,1fr)}.dist{grid-column:2;text-align:left}.dist b{display:inline;margin-right:6px}}
 @media(prefers-reduced-motion:no-preference){.panel{animation:up .22s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.4}}}
 </style>
-<script src="data.js?v=20261130-11"></script>
-<script src="web.js?v=20261130-11"></script>
+<script src="data.js?v=20261130-12"></script>
+<script src="web.js?v=20261130-12"></script>
 </head>
 <body>
 <header>
@@ -445,7 +446,7 @@ function kDraw(){
   const food=tab==='food',b=new K.maps.LatLngBounds();b.extend(LL(start));
   curRows.forEach((r,i)=>{const p=LL(r.x);if(i<15)b.extend(p);
     KOV.push(ov(KM,p,el('kpin'+(food?(r.x.live?'':' menu'):' s'),i+1,()=>openPlace(i)),2+(40-i)))});
-  KOV.push(ov(KM,LL(D.stay),homeEl('khome',openStay),60));
+  KOV.push(ov(KM,LL(D.stay),homeEl('khome mini',openStay),1));  // 탭 화면에서는 작은 집 아이콘만 (번호 핀 아래)
   KME=ov(KM,LL(start),meEl(),99,0.5);KOV.push(KME);
   KM.relayout();if(Date.now()<holdView){KM.setCenter(LL(start))}else if(curRows.length)KM.setBounds(b,40,30,30,30);else{KM.setCenter(LL(start));KM.setLevel(4)}
 }
