@@ -80,7 +80,7 @@
     },
 
     searchNearby: function (lat, lng, radius, category) {
-      if (['FD6', 'AT4', 'CE7'].indexOf(category) < 0) return;
+      if (['FD6', 'AT4', 'CE7', 'CS2'].indexOf(category) < 0) return;
       loadSdk().then(function (kakao) {
         var svc = kakao.maps.services, items = [], pages = 0;
         var center = { lat: lat, lng: lng };

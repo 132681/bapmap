@@ -90,6 +90,8 @@ main{padding-top:14px;padding-bottom:28px}
 .item{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;width:100%;padding:12px;border-radius:16px;border:1px solid var(--line);background:var(--sf);color:var(--ink)}
 .num{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;color:#fff;background:var(--red)}
 .sights .num{background:var(--blue)}
+.cvs .num{background:#0b6b4f}
+.cvsrow{margin-top:10px}.cvsrow span{display:flex;align-items:center;gap:10px}.cvsrow i{width:34px;height:34px;border-radius:10px;background:#0b6b4f;color:#fff;display:grid;place-items:center;flex:none}.cvsrow i svg{width:20px;height:20px}
 .item h3{margin:0;font-size:16px;line-height:1.3}
 .item h3 small{display:block;font-weight:500;font-size:13px;color:var(--mut)}
 .item p{margin:2px 0 0;font-size:13px;color:var(--mut)}
@@ -229,7 +231,7 @@ textarea.tin{min-height:190px;font-size:14px;line-height:1.5;resize:vertical}
 /* 카카오 지도 위 표시 */
 #kmap{position:absolute;inset:0;display:none}.fig.k #kmap{display:block}.fig.k>svg{display:none}
 .kpin{min-width:28px;height:28px;padding:0 7px;border-radius:14px;background:var(--red);color:#fff;font:800 13px/24px Inter,sans-serif;text-align:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);cursor:pointer;transform:translateY(-2px)}
-.kpin.menu{border-color:var(--yel)}.kpin.s{background:var(--blue)}.kpin.on{transform:scale(1.25);z-index:5}
+.kpin.menu{border-color:var(--yel)}.kpin.s{background:var(--blue)}.kpin.c{background:#0b6b4f}.kpin.on{transform:scale(1.25);z-index:5}
 .kme{position:relative;width:20px;height:20px;--hd:0deg}
 .kme .dot{position:absolute;inset:0;border-radius:50%;background:var(--blue);border:3px solid #fff;box-shadow:0 0 0 9px rgba(31,95,214,.22),0 1px 4px rgba(0,0,0,.3)}
 .kme .beam{position:absolute;left:50%;top:50%;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;display:none;transform:rotate(var(--hd));
@@ -269,9 +271,9 @@ textarea.tin{min-height:190px;font-size:14px;line-height:1.5;resize:vertical}
 @media(max-width:600px){.panel{padding:16px 16px 0}.item{grid-template-columns:36px minmax(0,1fr)}.dist{grid-column:2;text-align:left}.dist b{display:inline;margin-right:6px}}
 @media(prefers-reduced-motion:no-preference){.panel{animation:up .22s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.4}}}
 </style>
-<script src="data.js?v=20261201-2"></script>
-<script src="stay.js?v=20261201-2"></script>
-<script src="web.js?v=20261201-2"></script>
+<script src="data.js?v=20261201-3"></script>
+<script src="stay.js?v=20261201-3"></script>
+<script src="web.js?v=20261201-3"></script>
 </head>
 <body>
 <header class="wrap">
@@ -292,6 +294,7 @@ textarea.tin{min-height:190px;font-size:14px;line-height:1.5;resize:vertical}
       <button class="tile k" type="button" data-go="speak"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></span><span><b id="tlSpeak"></b><small id="tlSpeakS"></small></span></button>
       <button class="tile h" type="button" data-stay><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span><span><b id="tlStay"></b><small id="tlStayS"></small></span></button>
     </div>
+    <button class="row cvsrow" type="button" data-go="cvs"><span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9v11h16V9M4 9h16"/><path d="M9 20v-6h6v6"/></svg></i><b id="cvsRowT"></b></span><em id="cvsRowS"></em></button>
     <div class="sec"><h2 id="nearH"></h2><button class="see" type="button" data-go="food" id="seeAll"></button></div>
     <div class="cards" id="nearCards"></div>
   </section>
@@ -332,7 +335,7 @@ const L={
  tw:{tag:'住處附近的美食與景點',from:'出發地點',gps:'我的位置（GPS）',food:'美食',sights:'景點',all:'全部',bbq:'烤肉',korean:'韓餐',street:'小吃',noodle:'麵食',chicken:'炸雞',other:'其他',vegc:'有素食',walk:m=>`步行${m}分鐘`,you:'你的位置',rest:'餐廳',sight:'景點',hasMenu:'菜單·點餐',hours:'營業時間',total:'合計',order:'用韓語點餐',empty:'點 + 添加菜品',show:'請把這個畫面給店員看',play:'用韓語說出來',again:'修改訂單',phr:'常用語（點擊播放）',spicy:'辣',veg:'素食',pork:'含豬肉',tip:'提示',finding:'正在獲取位置…',gpsok:a=>a>0?`已定位（±${a} 米）`:'已定位',denied:'定位權限已關閉，以住處為基準顯示',gpsfail:'無法獲取位置，以住處為基準顯示',retry:'重試',loading:'正在搜尋附近…',none:'步行範圍內沒有找到。',nokey:'目前只顯示推薦地點。設定 Kakao API 密鑰後可顯示附近所有餐廳。',neterr:'無法加載附近資訊，請檢查網路。',address:'地址',phone:'電話',directions:'導航',nomenu:'暫無翻譯菜單。指著菜單並使用下面的短句吧。',taxi:'計程車：說出目的地',noteWeb:'弘大地區示例數據。餐廳與價格僅為示例，景點為真實地點。',noteApp:'附近資訊來自 Kakao Local。標有“菜單·點餐”的店鋪有翻譯菜單。',nosound:'此手機未安裝韓語語音，請直接出示畫面。',install:'安裝韓語語音',speaking:'播放中…',silent:'沒有聲音。請調高媒體音量，或用 Chrome/Safari 打開此頁面。也可以直接出示畫面。',openBrowser:'用瀏覽器打開',dirs:['北','東北','東','東南','南','西南','西','西北'],away:(d,w)=>`${w}方向 ${d}`,nav:'Kakao 地圖',gmaps:'Google 地圖',straight:'',routeLoading:'正在查找步行路線…',routeFail:'無法獲取步行路線，以直線顯示。',routeOk:(d,t)=>`步行路線 ${d} · 約${t}分鐘`,startNav:'▶ 開始導航（地圖跟隨）',stopNav:'■ 停止跟隨',optional:'也可以用地圖應用打開',osm:'步行路線 © OpenStreetMap contributors',compass:'方向',myLoc:'我的位置',findStay:n=>`回到 ${n}`,stayTag:'您的住處',taxiShow:'請把這個地址給計程車司機看',needGps:'開啟定位後，即可顯示從當前位置回去的路線。',permHint:'如果之前拒絕過，請在瀏覽器設定中允許本網站使用位置。',ga:'直走',gar:'右前方',gal:'左前方',gr:'向右',gl:'向左',gb:'掉頭',gHint:'手機放平，箭頭會指向前進方向。',noCompass:'此手機或瀏覽器無法獲取方向。',turns:{depart:'出發',arrive:'到達',left:'左轉',right:'右轉','slight left':'稍向左','slight right':'稍向右','sharp left':'向左急轉','sharp right':'向右急轉',straight:'直行',uturn:'掉頭'},common:'用常見菜單點餐',commonNote:'這類餐廳的常見菜品。價格因店而異，請看店內菜單。',items:n=>`${n}份`},
  ko:{tag:'숙소 근처 맛집과 관광',from:'출발 위치',gps:'내 위치 (GPS)',food:'맛집',sights:'관광',all:'전체',bbq:'고기구이',korean:'한식',street:'분식',noodle:'면',chicken:'치킨',other:'기타',vegc:'채식 가능',walk:m=>`도보 ${m}분`,you:'현재 위치',rest:'맛집',sight:'관광지',hasMenu:'메뉴·주문',hours:'영업시간',total:'합계',order:'한국어로 주문하기',empty:'+ 를 눌러 메뉴를 담으세요',show:'이 화면을 직원에게 보여주세요',play:'한국어로 말하기',again:'주문 수정',phr:'자주 쓰는 말 (누르면 재생)',spicy:'매움',veg:'채식',pork:'돼지고기',tip:'팁',finding:'현재 위치 찾는 중…',gpsok:a=>a>0?`위치 확인 (±${a} m)`:'위치 확인',denied:'위치 권한이 꺼져 있어 숙소 기준으로 보여드려요',gpsfail:'위치를 못 찾아 숙소 기준으로 보여드려요',retry:'다시 시도',loading:'주변 검색 중…',none:'걸어갈 거리에 결과가 없어요.',nokey:'추천 장소만 표시 중. 카카오 API 키를 넣으면 주변 전체 맛집이 나와요.',neterr:'주변 정보를 불러오지 못했어요. 인터넷 연결을 확인하세요.',address:'주소',phone:'전화',directions:'길찾기',nomenu:'번역 메뉴가 아직 없어요. 메뉴판을 가리키며 아래 문장을 쓰세요.',taxi:'택시: 목적지 말하기',noteWeb:'홍대 지역 샘플 데이터입니다. 식당·가격은 예시이며 관광지는 실제 장소입니다.',noteApp:'주변 정보: 카카오 로컬. "메뉴·주문" 표시가 있는 곳은 번역 메뉴가 있어요.',nosound:'이 휴대폰에 한국어 음성이 없어요. 화면을 보여주세요.',install:'한국어 음성 설치',speaking:'말하는 중…',silent:'소리가 나지 않았어요. 휴대폰 미디어 볼륨을 올리거나, 크롬·사파리에서 열어 보세요. 화면을 보여줘도 돼요.',openBrowser:'기본 브라우저로 열기',dirs:['북쪽','북동쪽','동쪽','남동쪽','남쪽','남서쪽','서쪽','북서쪽'],away:(d,w)=>`${w}으로 ${d}`,nav:'카카오맵',gmaps:'구글맵',straight:'',routeLoading:'걷는 길을 찾는 중…',routeFail:'걷는 길을 불러오지 못해 직선으로 보여드려요.',routeOk:(d,t)=>`걷는 길 ${d} · 약 ${t}분`,startNav:'▶ 길안내 시작 (지도가 따라와요)',stopNav:'■ 따라가기 끄기',optional:'필요하면 지도 앱으로 열기',osm:'도보 경로 © OpenStreetMap contributors',compass:'방향',myLoc:'내 위치',findStay:n=>`${n} 찾기`,stayTag:'내 숙소',taxiShow:'택시 기사님께 이 주소를 보여주세요',needGps:'위치를 켜면 지금 있는 곳에서 숙소로 가는 길을 보여드려요.',permHint:'예전에 차단했다면 브라우저 설정에서 이 사이트의 위치 권한을 허용해 주세요.',ga:'앞으로 가세요',gar:'오른쪽 앞으로',gal:'왼쪽 앞으로',gr:'오른쪽으로',gl:'왼쪽으로',gb:'뒤로 돌아가세요',gHint:'휴대폰을 평평하게 들면 화살표가 갈 방향을 가리켜요.',noCompass:'이 휴대폰·브라우저에서는 방향을 읽을 수 없어요.',turns:{depart:'출발',arrive:'도착',left:'좌회전',right:'우회전','slight left':'왼쪽 방향','slight right':'오른쪽 방향','sharp left':'왼쪽으로 크게','sharp right':'오른쪽으로 크게',straight:'직진',uturn:'유턴'},common:'기본 메뉴로 주문하기',commonNote:'이런 식당에 흔히 있는 메뉴예요. 가격은 식당마다 달라서 가게 메뉴판을 확인하세요.',items:n=>`${n}개`}};
 // 간체 → 번체 (대만·홍콩 게스트). 화면 문구는 빌드 때 변환해 L.tw 에 넣었고, 이 표는 data.js 등 나머지용
-const S2T_P=[["出租车", "計程車"], ["打车", "搭計程車"], ["链接", "連結"], ["二维码", "QR Code"], ["设置", "設定"], ["搜索", "搜尋"], ["信息", "資訊"], ["网络", "網路"], ["面条", "麵條"], ["冷面", "冷麵"], ["拉面", "拉麵"], ["面食", "麵食"], ["刀切面", "刀切麵"], ["乌冬", "烏龍麵"], ["面包", "麵包"], ["拌面", "拌麵"], ["汤面", "湯麵"], ["炸酱面", "炸醬麵"]],S2T_M=(()=>{const t='与與业業东東两兩个個为為么麼乌烏乐樂买買亚亞仅僅从從们們价價会會传傳体體关關内內写寫准準击擊别別务務动動区區单單厅廳历歷参參发發台臺号號后後吗嗎启啟员員咨諮团團园園围圍国國图圖场場声聲处處复復头頭奥奧实實宫宮对對导導寿壽将將尔爾岛島帮幫并並广廣应應庙廟开開异異张張当當抢搶报報换換据據数數无無时時显顯暂暫术術机機权權条條来來枪槍标標树樹档檔梦夢检檢横橫樱櫻欢歡气氣汉漢汤湯没沒济濟浏瀏浓濃温溫游遊炖燉点點烧燒烫燙热熱独獨猪豬环環现現电電画畫盘盤着著码碼确確离離种種称稱筑築简簡类類紧緊约約纪紀线線绍紹结結给給络絡绝絕统統维維缩縮网網肠腸脚腳艺藝范範荐薦药藥获獲营營萨薩蚕蠶装裝见見观觀览覽计計订訂让讓议議许許设設诊診译譯试試话話询詢语語说說请請调調谢謝贝貝购購贴貼费費车車转轉载載输輸边邊达達过過运運还還这這进進迹跡适適遗遺邻鄰酱醬里裡钟鍾钥鑰钮鈕钱錢铁鐵铺鋪链鏈锅鍋键鍵门門闭閉问問间間队隊险險随隨韩韓页頁预預颈頸题題饭飯饺餃馆館鱼魚鲜鮮鳗鰻鸡雞鸭鴨麺麵',m={};for(let i=0;i<t.length;i+=2)m[t[i]]=t[i+1];return m})();
+const S2T_P=[["便利店", "便利商店"], ["出租车", "計程車"], ["打车", "搭計程車"], ["链接", "連結"], ["二维码", "QR Code"], ["设置", "設定"], ["搜索", "搜尋"], ["信息", "資訊"], ["网络", "網路"], ["面条", "麵條"], ["冷面", "冷麵"], ["拉面", "拉麵"], ["面食", "麵食"], ["刀切面", "刀切麵"], ["乌冬", "烏龍麵"], ["面包", "麵包"], ["拌面", "拌麵"], ["汤面", "湯麵"], ["炸酱面", "炸醬麵"]],S2T_M=(()=>{const t='与與业業东東两兩个個为為么麼乌烏乐樂买買亚亞仅僅从從们們价價会會传傳体體关關内內写寫准準击擊别別务務动動区區单單厅廳历歷参參发發台臺号號后後吗嗎启啟员員咨諮团團园園围圍国國图圖场場声聲处處复復头頭奥奧实實宫宮对對导導寿壽将將尔爾岛島帮幫并並广廣应應庙廟开開异異张張当當抢搶报報换換据據数數无無时時显顯暂暫术術机機权權条條来來枪槍标標树樹档檔梦夢检檢横橫樱櫻欢歡气氣汉漢汤湯没沒济濟浏瀏浓濃温溫游遊炖燉点點烧燒烫燙热熱独獨猪豬环環现現电電画畫盘盤着著码碼确確离離种種称稱筑築简簡类類紧緊约約纪紀线線绍紹结結给給络絡绝絕统統维維缩縮网網肠腸脚腳艺藝范範荐薦药藥获獲营營萨薩蚕蠶装裝见見观觀览覽计計订訂让讓议議许許设設诊診译譯试試话話询詢语語说說请請调調谢謝贝貝购購贴貼费費车車转轉载載输輸边邊达達过過运運还還这這进進迹跡适適遗遺邻鄰酱醬里裡钟鍾钥鑰钮鈕钱錢铁鐵铺鋪链鏈锅鍋键鍵门門闭閉问問间間队隊险險随隨韩韓页頁预預颈頸题題饭飯饺餃馆館鱼魚鲜鮮鳗鰻鸡雞鸭鴨麺麵',m={};for(let i=0;i<t.length;i+=2)m[t[i]]=t[i+1];return m})();
 const S2T=x=>{let r=String(x??'');S2T_P.forEach(([a,b])=>{r=r.split(a).join(b)});return r.replace(/[\u4e00-\u9fff]/g,c=>S2T_M[c]||c)};
 function addTw(o,seen=new Set()){if(!o||typeof o!=='object'||seen.has(o))return;seen.add(o);if(Array.isArray(o)){o.forEach(v=>addTw(v,seen));return}
   if(typeof o.zh==='string'&&o.tw==null)o.tw=S2T(o.zh);for(const k in o)if(o[k]&&typeof o[k]==='object')addTw(o[k],seen)}
@@ -354,8 +357,22 @@ Object.assign(L.zh,{setStay:'设置住处',setSub:'输入地址，或在住处�
 Object.assign(L.ko,{setStay:'내 숙소 설정',setSub:'주소를 입력하거나, 숙소에 있다면 "지금 여기가 숙소"를 누르세요.',stPh:'예) 방이동 102-15, 위례성대로2길 49',hereNow:'지금 여기가 숙소',dragHint:'지도를 움직여 집 표시를 건물 입구에 맞추세요.',stName:'게스트에게 보일 이름',saveStay:'여기를 숙소로 저장',shareH:'게스트에게 공유',shareSub:'이 링크를 연 사람에게는 이곳이 "집"으로 표시돼요. 예약한 게스트에게만 보내세요.',share:'공유하기',copyLink:'링크 복사',copyMsg:'문구 복사',qrH:'방에 붙일 QR코드',msgH:'게스트 안내 문구',changeStay:'숙소 바꾸기',shareStay:'게스트에게 공유',hostSetup:'호스트이신가요? 숙소를 설정하고 게스트용 링크 만들기'});
 Object.assign(L.en,{wxOpen:'In WeChat, tap ··· (top right) → Open in Browser.'});Object.assign(L.ja,{wxOpen:'WeChatでは右上の「···」→「ブラウザで開く」を選んでください。'});
 Object.assign(L.zh,{wxOpen:'在微信里请点右上角「···」→「在浏览器打开」。'});Object.assign(L.tw,{wxOpen:'在微信裡請點右上角「···」→「在瀏覽器打開」。'});Object.assign(L.ko,{wxOpen:'위챗에서는 오른쪽 위 「···」 → 「브라우저로 열기」를 누르세요.'});
+Object.assign(L.en,{cvsH:'Convenience stores nearby',cvs:'Convenience store',mCvs:'Convenience stores',mCvsS:'Snacks · T-money · ATM',atCvs:'At a convenience store'});
+Object.assign(L.ja,{cvsH:'近くのコンビニ',cvs:'コンビニ',mCvs:'コンビニ',mCvsS:'お菓子・交通カード・ATM',atCvs:'コンビニで'});
+Object.assign(L.zh,{cvsH:'附近便利店',cvs:'便利店',mCvs:'便利店',mCvsS:'零食·交通卡·ATM',atCvs:'在便利店'});
+Object.assign(L.ko,{cvsH:'주변 편의점',cvs:'편의점',mCvs:'편의점',mCvsS:'간식 · 교통카드 · ATM',atCvs:'편의점에서'});
+Object.assign(L.tw,{cvsH:'附近便利商店',cvs:'便利商店',mCvs:'便利商店',mCvsS:'零食·交通卡·ATM',atCvs:'在便利商店'});
 const LANGINFO={en:['English','English'],ja:['日本語','Japanese'],zh:['简体中文','Chinese (Simplified)'],tw:['繁體中文','Chinese (Traditional)'],ko:['한국어','Korean']};
 const LANGSOON=['ไทย','Tiếng Việt','Español','Français'];
+const PH_CVS=[
+ ['봉투 하나 주세요.',{en:'A bag, please.',ja:'袋をひとつください。',zh:'请给我一个袋子。',ko:'봉투 요청'}],
+ ['데워 주세요.',{en:'Please heat this up.',ja:'温めてください。',zh:'请帮我加热。',ko:'데우기'}],
+ ['교통카드 있어요?',{en:'Do you sell T-money cards?',ja:'交通カード（T-money）は売っていますか？',zh:'有卖交通卡（T-money）吗？',ko:'교통카드 사기'}],
+ ['교통카드 충전해 주세요.',{en:'Please top up my T-money card.',ja:'交通カードをチャージしてください。',zh:'请帮我给交通卡充值。',ko:'교통카드 충전'}],
+ ['ATM 있어요?',{en:'Is there an ATM here?',ja:'ATMはありますか？',zh:'这里有ATM吗？',ko:'ATM 찾기'}],
+ ['카드 돼요?',{en:'Can I pay by card?',ja:'カード使えますか？',zh:'可以刷卡吗？',ko:'카드 결제'}],
+ ['영수증 주세요.',{en:'Receipt, please.',ja:'レシートをください。',zh:'请给我收据。',ko:'영수증'}],
+ ['화장실 있어요?',{en:'Is there a restroom?',ja:'トイレはありますか？',zh:'有洗手间吗？',ko:'화장실'}]];
 const PH_GO=[
  ['여기 어떻게 가요?',{en:'How do I get here? (show the map)',ja:'ここへはどう行きますか？（地図を見せて）',zh:'这里怎么走？（出示地图）',ko:'길 묻기'}],
  ['얼마예요?',{en:'How much is it?',ja:'いくらですか？',zh:'多少钱？',ko:'가격 묻기'}],
@@ -365,7 +382,7 @@ const PH_GO=[
  ['감사합니다.',{en:'Thank you.',ja:'ありがとうございます。',zh:'谢谢。',ko:'감사 인사'}]];
 const U={인분:['serving','servings','人前','人份'],그릇:['bowl','bowls','杯','碗'],접시:['plate','plates','皿','盘'],병:['bottle','bottles','本','瓶'],잔:['glass','glasses','杯','杯'],개:['piece','pieces','個','个'],줄:['roll','rolls','本','条'],마리:['whole','whole','羽','只'],장:['order','orders','枚','张']};
 // 카카오 업종(두 번째 단계) 번역
-const KC={한식:['Korean','韓国料理','韩餐'],중식:['Chinese','中華','中餐'],일식:['Japanese','和食','日料'],양식:['Western','洋食','西餐'],분식:['Street food','粉食','小吃'],치킨:['Chicken','チキン','炸鸡'],술집:['Bar','居酒屋','酒吧'],아시아음식:['Asian','アジア料理','亚洲菜'],패스트푸드:['Fast food','ファストフード','快餐'],간식:['Snacks','軽食','零食'],뷔페:['Buffet','ビュッフェ','自助餐'],퓨전요리:['Fusion','フュージョン','融合菜'],패밀리레스토랑:['Family restaurant','ファミレス','家庭餐厅'],샤브샤브:['Shabu-shabu','しゃぶしゃぶ','涮锅'],도시락:['Lunch box','弁当','便当'],'관광,명소':['Attraction','観光名所','景点'],'문화,예술':['Arts & culture','文化・芸術','文化艺术']};
+const KC={편의점:['Convenience store','コンビニ','便利店'],한식:['Korean','韓国料理','韩餐'],중식:['Chinese','中華','中餐'],일식:['Japanese','和食','日料'],양식:['Western','洋食','西餐'],분식:['Street food','粉食','小吃'],치킨:['Chicken','チキン','炸鸡'],술집:['Bar','居酒屋','酒吧'],아시아음식:['Asian','アジア料理','亚洲菜'],패스트푸드:['Fast food','ファストフード','快餐'],간식:['Snacks','軽食','零食'],뷔페:['Buffet','ビュッフェ','自助餐'],퓨전요리:['Fusion','フュージョン','融合菜'],패밀리레스토랑:['Family restaurant','ファミレス','家庭餐厅'],샤브샤브:['Shabu-shabu','しゃぶしゃぶ','涮锅'],도시락:['Lunch box','弁当','便当'],'관광,명소':['Attraction','観光名所','景点'],'문화,예술':['Arts & culture','文化・芸術','文化艺术']};
 const PH_ORDER=[
  ['여기요!',{en:'Excuse me!',ja:'すみません！',zh:'服务员！',ko:'직원 호출'}],
  ['물 좀 주세요.',{en:'Water, please.',ja:'お水をください。',zh:'请给我水。',ko:'물 요청'}],
@@ -398,7 +415,7 @@ const GENERIC={
  chicken:[g('후라이드치킨','Fried chicken','フライドチキン','原味炸鸡','마리'),g('양념치킨','Sweet & spicy chicken','ヤンニョムチキン','调味炸鸡','마리',{hot:1}),g('반반치킨','Half & half chicken','ハーフ＆ハーフ','半半炸鸡','마리',{hot:1}),g('감자튀김','French fries','フライドポテト','薯条','접시',{veg:1}),g('생맥주','Draft beer','生ビール','生啤','잔',{veg:1}),COKE]};
 
 const D=window.MATGIL_DATA||{stay:{id:'home',lat:37.558,lng:126.9225,n:{en:'My stay',ja:'宿',zh:'住处',ko:'숙소'}},landmarks:[],restaurants:[],sights:[]};
-addTw([D,PH_ORDER,PH_POINT,PH_GO,GENERIC]);
+addTw([D,PH_ORDER,PH_POINT,PH_GO,PH_CVS,GENERIC]);
 // 안드로이드 앱이면 window.Android, 웹사이트면 web.js 의 window.MatgilWeb
 const NB=window.Android||window.MatgilWeb;
 const APP=!!(NB&&NB.isApp&&NB.isApp());
@@ -417,7 +434,9 @@ const HANT=/^zh-(TW|HK|MO)|Hant/i.test(navigator.language||'');
 if(!L[lang]){const n=(navigator.language||'en').slice(0,2);lang=n==='zh'&&HANT?'tw':L[n]?n:'en'}
 let start=APP?D.stay:STARTS[0],sel=APP?'gps':start.id,tab='food',view='home',cat='all',cur=null,curRows=[];
 let gpsState=APP?'finding':'off',gpsAcc=-1;
-const LIVE={FD6:null,AT4:null},LIVEERR={FD6:'',AT4:''},LOADING={FD6:false,AT4:false};
+const LIVE={FD6:null,AT4:null,CS2:null},LIVEERR={FD6:'',AT4:'',CS2:''},LOADING={FD6:false,AT4:false,CS2:false};const CVS_R=1000;
+const LK={food:'FD6',sights:'AT4',cvs:'CS2'};
+function searchCvs(){if(!APP||!HASKEY||LOADING.CS2)return;LOADING.CS2=true;LIVEERR.CS2='';try{NB.searchNearby(start.lat,start.lng,CVS_R,'CS2')}catch(e){LOADING.CS2=false}}
 const carts={};let tts=null;
 const $=id=>document.getElementById(id);
 const T=k=>{const v=L[lang]&&L[lang][k];return v!=null?v:L.en[k]};
@@ -438,7 +457,7 @@ function sentence(items){
 // 카카오 category_name "음식점 > 한식 > 육류,고기" → 화면 분류
 function kcat(c){if(/육류|고기|곱창|갈비|삼겹|막창/.test(c))return'bbq';if(/치킨/.test(c))return'chicken';if(/분식/.test(c))return'street';if(/국수|칼국수|냉면|국밥|면/.test(c))return c.includes('한식')||c.includes('국수')?'noodle':'other';if(/한식/.test(c))return'korean';return'other'}
 // 카카오 세부 업종(마지막 단계) 번역 [영어, 일본어, 중국어]
-const KS={'육류,고기':['Grilled meat','焼肉','烤肉'],'삼겹살':['Pork belly BBQ','サムギョプサル','烤五花肉'],'갈비':['Galbi (ribs)','カルビ','排骨'],'곱창,막창':['Grilled tripe','ホルモン焼き','烤肠'],'소고기구이':['Beef BBQ','牛焼肉','烤牛肉'],'돼지고기구이':['Pork BBQ','豚焼肉','烤猪肉'],
+const KS={'편의점':['Convenience store','コンビニ','便利店'],'세븐일레븐':['7-Eleven','セブン-イレブン','7-11'],'이마트24':['emart24','emart24','emart24'],'미니스톱':['Ministop','ミニストップ','迷你站'],'육류,고기':['Grilled meat','焼肉','烤肉'],'삼겹살':['Pork belly BBQ','サムギョプサル','烤五花肉'],'갈비':['Galbi (ribs)','カルビ','排骨'],'곱창,막창':['Grilled tripe','ホルモン焼き','烤肠'],'소고기구이':['Beef BBQ','牛焼肉','烤牛肉'],'돼지고기구이':['Pork BBQ','豚焼肉','烤猪肉'],
  '닭요리':['Chicken dishes','鶏料理','鸡肉料理'],'오리':['Duck','鴨料理','鸭肉'],'해물,생선':['Seafood','海鮮','海鲜'],'회':['Raw fish','刺身','生鱼片'],'조개':['Shellfish','貝料理','贝类'],'게,대게':['Crab','カニ料理','螃蟹'],'복어':['Pufferfish','ふぐ料理','河豚'],'장어':['Eel','うなぎ','鳗鱼'],'아구':['Monkfish','アンコウ','鮟鱇鱼'],
  '설렁탕':['Ox bone soup','ソルロンタン','雪浓汤'],'순대':['Blood sausage soup','スンデ','米肠'],'국밥':['Rice soup','クッパ','汤饭'],'해장국':['Hangover soup','ヘジャングク','解酒汤'],'감자탕':['Pork bone stew','カムジャタン','土豆排骨汤'],'찌개,전골':['Stew & hot pot','チゲ・鍋','炖锅'],'곰탕':['Beef bone soup','コムタン','牛骨汤'],'삼계탕':['Ginseng chicken soup','参鶏湯','参鸡汤'],
  '칼국수':['Knife-cut noodles','カルグクス','刀切面'],'냉면':['Cold noodles','冷麺','冷面'],'국수':['Noodles','麺','面条'],'한정식':['Korean set meal','韓定食','韩定食'],'쌈밥':['Wraps & rice','サムパプ','包饭'],'두부전문점':['Tofu','豆腐料理','豆腐料理'],'족발,보쌈':['Pork feet & boiled pork','豚足・ポッサム','猪蹄·菜包肉'],'백반,가정식':['Home-style meal','家庭料理','家常饭'],'죽':['Porridge','お粥','粥'],'만두':['Dumplings','餃子','饺子'],
@@ -493,13 +512,14 @@ function searchAround(){
   if(lastCenter&&dist(lastCenter,start)<30&&!LIVEERR.FD6&&(LOADING.FD6||LIVE.FD6))return; // 같은 위치는 다시 검색하지 않음
   lastCenter={lat:start.lat,lng:start.lng};
   for(const [c,r] of [['FD6',FOOD_R],['AT4',SIGHT_R]]){LOADING[c]=true;LIVEERR[c]='';try{NB.searchNearby(start.lat,start.lng,r,c)}catch(e){LOADING[c]=false}}
+  LIVE.CS2=null;LOADING.CS2=false;if(view==='cvs')searchCvs(); // 위치가 바뀌면 편의점도 새로
   renderList();
 }
 window.onNativePlaces=res=>{
   if(!res||!LIVE.hasOwnProperty(res.category))return;
   if(res.center&&lastCenter&&dist(res.center,lastCenter)>30)return; // 예전 위치의 늦은 결과는 버림
   LOADING[res.category]=false;
-  if(res.ok){LIVE[res.category]=(res.items||[]).map(it=>fromLive(it,res.category))}else{LIVEERR[res.category]=res.error||'error'}
+  if(res.ok){LIVEERR[res.category]='';LIVE[res.category]=(res.items||[]).map(it=>fromLive(it,res.category))}else{LIVEERR[res.category]=res.error||'error'}
   renderList();
 };
 window.onNativeLocation=res=>{
@@ -532,16 +552,17 @@ function renderChrome(){
   $('fromLbl').textContent=T('from');
   $('stayTagLbl').textContent=T('stayTag')+(lang==='ko'?'':' · 숙소');$('stayNm').textContent=STAY_NAME;
   $('langCode').textContent=(LANGS.find(l=>l[0]===lang)||LANGS[0])[1];$('langBtn').setAttribute('aria-label',T('language'));
-  [['nbHome','home'],['nbFood','food'],['nbSights','sights'],['nbSpeak','speak'],['nbMore','more']].forEach(([id,k])=>{const b=$(id);b.querySelector('span').textContent=T(k);if(k===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
-  $('listH').textContent=T(tab==='food'?'foodH':'sightsH');
+  [['nbHome','home'],['nbFood','food'],['nbSights','sights'],['nbSpeak','speak'],['nbMore','more']].forEach(([id,k])=>{const b=$(id);b.querySelector('span').textContent=T(k);if(k===(view==='cvs'?'more':view))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  $('listH').textContent=T({food:'foodH',sights:'sightsH',cvs:'cvsH'}[tab]);
   $('start').innerHTML=STARTS.map(s=>`<option value="${s.id}"${s.id===sel?' selected':''}>${esc(nm(s))}</option>`).join('');
   const st={off:'',finding:T('finding'),ok:T('gpsok')(gpsAcc),denied:T('denied'),fail:T('gpsfail')}[gpsState];
   $('status').innerHTML=APP?esc(st)+(gpsState==='denied'||gpsState==='fail'?` <button data-retry>${esc(T('retry'))}</button>`:''):'';
   $('note').textContent=HASKEY?T('noteApp'):D.sample===false?'':T('noteWeb');
   const food=tab==='food';
-  $('legend').innerHTML=`<span><i style="background:var(--blue);border:2px solid #fff;box-shadow:0 0 0 1px var(--blue)"></i>${esc(T('you'))}</span><span><i style="background:var(--${food?'red':'blue'})"></i>${esc(T(food?'rest':'sight'))}</span>${food?`<span><i style="background:var(--red);box-shadow:0 0 0 3px var(--yel)"></i>${esc(T('hasMenu'))}</span>`:''}<span><i style="background:#15171c;box-shadow:0 0 0 3px var(--yel)"></i>${esc(STAY_NAME)}</span>`;
+  $('legend').innerHTML=`<span><i style="background:var(--blue);border:2px solid #fff;box-shadow:0 0 0 1px var(--blue)"></i>${esc(T('you'))}</span><span><i style="background:${food?'var(--red)':tab==='cvs'?'#0b6b4f':'var(--blue)'}"></i>${esc(T(food?'rest':tab==='cvs'?'cvs':'sight'))}</span>${food?`<span><i style="background:var(--red);box-shadow:0 0 0 3px var(--yel)"></i>${esc(T('hasMenu'))}</span>`:''}<span><i style="background:#15171c;box-shadow:0 0 0 3px var(--yel)"></i>${esc(STAY_NAME)}</span>`;
 }
 function rows(){
+  if(tab==='cvs')return (LIVE.CS2||[]).map(x=>({x,m:dist(start,x)})).sort((a,b)=>a.m-b.m).slice(0,30);
   const food=tab==='food',lk=food?'FD6':'AT4';
   const cur=(food?D.restaurants:D.sights).map(x=>({x,m:dist(start,x)})).filter(r=>r.m<=(food?CURATED_FOOD_M:CURATED_SIGHT_M));
   const names=new Set(cur.map(r=>r.x.ko.replace(/\s/g,'')));
@@ -552,10 +573,10 @@ function rows(){
   return all.sort((a,b)=>a.m-b.m).slice(0,40);
 }
 function renderList(){
-  const food=tab==='food',lk=food?'FD6':'AT4';
+  const food=tab==='food',lk=LK[tab];
   $('chips').style.display=food?'':'none';
   $('chips').innerHTML=CATS.map(c=>`<button data-c="${c}" aria-pressed="${c===cat}">${esc(T(c))}</button>`).join('');
-  curRows=rows();$('list').className='list'+(food?'':' sights');
+  curRows=rows();$('list').className='list'+(food?'':tab==='cvs'?' cvs':' sights');
   // 키 없음 안내는 호스트용이라 게스트 화면에는 보이지 않게 하고 콘솔에만 남긴다
   if(APP&&!HASKEY&&!window.__mgWarned){window.__mgWarned=1;console.info('[밥맵] '+L.ko.nokey)}
   const msg=LOADING[lk]?T('loading'):LIVEERR[lk]&&LIVEERR[lk]!=='no_key'?T('neterr'):'';
@@ -581,7 +602,7 @@ function drawMap(){
   const sc=Math.min((W-pad*2)/(maxX-minX),(H-pad*2)/(maxY-minY));
   const ox=(W-(maxX-minX)*sc)/2-minX*sc,oy=(H-(maxY-minY)*sc)/2-minY*sc;
   const X=p=>p[0]*sc+ox,Y=p=>p[1]*sc+oy,cx=X([0,0]),cy=Y([0,0]);
-  const food=tab==='food',col=food?'var(--red)':'var(--blue)',txt=food?'#fff':'light-dark(#fff,#0f1a28)';
+  const food=tab==='food',col=food?'var(--red)':tab==='cvs'?'#0b6b4f':'var(--blue)',txt='#fff';
   let g=`<defs><pattern id="gr" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="var(--line)" stroke-width="1"/></pattern></defs><rect width="${W}" height="${H}" fill="url(#gr)"/>`;
   RINGS.forEach((r,ri)=>{const rr=r*sc;g+=`<circle cx="${cx}" cy="${cy}" r="${rr}" fill="${ri===1?'rgba(31,95,214,.07)':'none'}" stroke="var(--mut)" stroke-dasharray="4 5" stroke-width="1.2"/>`;
     if(W>300)g+=`<rect x="${cx+rr*.707-22}" y="${cy-rr*.707-11}" width="44" height="20" rx="10" fill="var(--bg)"/><text x="${cx+rr*.707}" y="${cy-rr*.707+3}" text-anchor="middle" font-size="12" fill="var(--mut)">${r>=1000?r/1000+' km':r+' m'}</text>`});
@@ -619,7 +640,7 @@ function kDraw(){
   KOV.forEach(o=>o.setMap(null));KOV=[];
   const food=tab==='food',b=new K.maps.LatLngBounds();b.extend(LL(start));
   curRows.forEach((r,i)=>{const p=LL(r.x);if(i<15)b.extend(p);
-    KOV.push(ov(KM,p,el('kpin'+(food?(r.x.live?'':' menu'):' s'),i+1,()=>openPlace(i)),2+(40-i)))});
+    KOV.push(ov(KM,p,el('kpin'+(food?(r.x.live?'':' menu'):tab==='cvs'?' c':' s'),i+1,()=>openPlace(i)),2+(40-i)))});
   KOV.push(ov(KM,LL(D.stay),homeEl('khome',openStay),1));  // 숙소 = 이름이 붙은 집 표시 (누르면 숙소 가는 길)
   KME=ov(KM,LL(start),meEl(),99,0.5);KOV.push(KME);
   KM.relayout();if(Date.now()<holdView){KM.setCenter(LL(start))}else if(curRows.length)KM.setBounds(b,40,30,30,30);else{KM.setCenter(LL(start));KM.setLevel(4)}
@@ -809,7 +830,7 @@ function openStay(refresh){
 function openPlace(i){
   const r=curRows[i];if(!r)return;const {x,m}=r;
   if(x.live){
-    phraseList=[[`${x.ko}까지 가 주세요.`,{en:T('taxi'),ja:T('taxi'),zh:T('taxi'),ko:T('taxi')}]].concat(x.kind==='FD6'?PH_POINT:[]);
+    phraseList=[[`${x.ko}까지 가 주세요.`,{en:T('taxi'),ja:T('taxi'),zh:T('taxi'),ko:T('taxi')}]].concat(x.kind==='FD6'?PH_POINT:x.kind==='CS2'?PH_CVS:[]);
     openSheet(`${head(x,m,esc(ksub(x.sub))+' · ')}<div class="info">${x.addr?`<div><span>${esc(T('address'))}</span><span>${esc(x.addr)}</span></div>`:''}${x.phone?`<div><span>${esc(T('phone'))}</span><span>${esc(x.phone)}</span></div>`:''}</div>${dirLinks(x)}${x.kind==='FD6'?(GENERIC[x.cat]?`<button class="go" data-generic style="width:100%;margin-top:6px">${esc(T('common'))}</button>`:`<p class="hint">${esc(T('nomenu'))}</p>`):''}${phrases(phraseList)}<div style="height:20px"></div>`);
     detailMap(x);liveSel={x,m};return;
   }
@@ -847,11 +868,12 @@ function openSlip(){
 }
 /* ---------- 화면 전환: 홈 · 맛집 · 관광 · 말하기 · 더보기 ---------- */
 function setView(v){
-  view=v;if(v==='food'||v==='sights'){tab=v;if(v==='sights')cat='all'}
-  $('vHome').classList.toggle('on',v==='home');$('vList').classList.toggle('on',v==='food'||v==='sights');
+  view=v;if(v==='food'||v==='sights'||v==='cvs'){tab=v;if(v!=='food')cat='all'}
+  if(v==='cvs'&&!LIVE.CS2)searchCvs();
+  $('vHome').classList.toggle('on',v==='home');$('vList').classList.toggle('on',v==='food'||v==='sights'||v==='cvs');
   $('vSpeak').classList.toggle('on',v==='speak');$('vMore').classList.toggle('on',v==='more');
   renderChrome();
-  if(v==='food'||v==='sights')renderList();else if(v==='speak')renderSpeak();else if(v==='more')renderMore();else renderHome();
+  if(v==='food'||v==='sights'||v==='cvs')renderList();else if(v==='speak')renderSpeak();else if(v==='more')renderMore();else renderHome();
   try{window.scrollTo(0,0)}catch(e){}
 }
 const tFix=(ko,t)=>lang==='ko'?t:`${ko} · ${t}`;
@@ -869,6 +891,7 @@ function renderHome(){
   $('tlSights').textContent=T('tSights');$('tlSightsS').textContent=tFix('관광',LOADING.AT4&&!ns?T('loading'):T('nPlaces')(ns));
   $('tlSpeak').textContent=T('tSpeak');$('tlSpeakS').textContent=tFix('대신 말하기',T('tSpeakS'));
   $('tlStay').textContent=T('tStay');$('tlStayS').textContent=tFix('숙소',T('tStayS'));
+  $('cvsRowT').textContent=tFix('편의점',T('mCvs'));$('cvsRowS').textContent=T('seeAll');
   $('nearH').textContent=T('nearH');$('seeAll').textContent=T('seeAll');
   nearRows=nf.top;
   $('nearCards').innerHTML=nearRows.length?nearRows.map(({x,m},i)=>{
@@ -888,7 +911,7 @@ function renderSpeak(){
   const items=cartItems();
   $('vSpeak').innerHTML=`<div class="vh"><h1>${esc(T('tSpeak'))}</h1><p class="lead">${esc(T('speakSub'))}</p></div>
   ${items.length?`<button class="ordmini" type="button" id="lastOrder"><span class="t"><small>${esc(T('lastOrder'))}</small><b lang="ko">${esc(sentence(items))}</b></span><span class="ic">${SPK_ICON}</span></button>`:''}
-  <div class="phr"><h3>${esc(T('atRest'))}</h3>${phraseBtns(PH_POINT,'r')}<h3>${esc(T('getAround'))}</h3>${phraseBtns(spkGo(),'g')}</div><div class="live" id="spkLive" aria-live="polite"></div>`;
+  <div class="phr"><h3>${esc(T('atRest'))}</h3>${phraseBtns(PH_POINT,'r')}<h3>${esc(T('atCvs'))}</h3>${phraseBtns(PH_CVS,'c')}<h3>${esc(T('getAround'))}</h3>${phraseBtns(spkGo(),'g')}</div><div class="live" id="spkLive" aria-live="polite"></div>`;
 }
 const MI=(bg,fg,inner)=>`<span class="mi" style="background:${bg};color:${fg}">${inner}</span>`;
 function renderMore(){
@@ -899,6 +922,7 @@ function renderMore(){
   <div class="emer"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg></span><div><b>${esc(tFix('긴급',T('emerg')))}</b><span>${esc(T('emergT'))}</span></div></div>
   <div class="sec"><h2>${esc(T('tools'))}</h2></div>
   <div class="mods">
+   ${mod('data-go="cvs"',MI('#0b6b4f','#fff','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9v11h16V9M4 9h16"/><path d="M9 20v-6h6v6"/></svg>'),T('mCvs'),T('mCvsS'))}
    ${mod('data-go="speak"',MI('var(--yel)','#15171c','가'),T('mPhrase'),T('mPhraseS'))}
    ${mod('data-stay',MI('var(--dark)','var(--ondark)','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"/></svg>'),T('tStay'),T('tStayS'))}
    ${APP&&HASKEY?mod('data-search',MI('var(--bluet)','var(--bluek)','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>'),T('mSearch'),T('mSearchS')):''}
@@ -1025,7 +1049,7 @@ document.addEventListener('click',e=>{
   if(t.hasAttribute('data-stay')){openStay();return}
   if(t.hasAttribute('data-search')){openSearch();return}
   if(t.dataset.near!==undefined){openNear(+t.dataset.near);return}
-  if(t.dataset.sp){const g=t.dataset.sp[0],i=+t.dataset.sp.slice(1),p=(g==='r'?PH_POINT:spkGo())[i];if(p)speak(p[0],t);return}
+  if(t.dataset.sp){const g=t.dataset.sp[0],i=+t.dataset.sp.slice(1),p=(g==='r'?PH_POINT:g==='c'?PH_CVS:spkGo())[i];if(p)speak(p[0],t);return}
   if(t.id==='langBtn'||t.id==='langRow'){openLang(false);return}
   if(t.hasAttribute('data-langok')){try{localStorage.setItem('mg-lang',lang)}catch(_){}closeSheet();return}
   if(t.id==='lastOrder'){openSlip();return}
