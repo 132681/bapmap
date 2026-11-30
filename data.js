@@ -18,7 +18,7 @@ const STARTS=[
  {id:'mangwon',lat:37.5560,lng:126.9100,n:{en:'Mangwon Station',ja:'望遠駅',zh:'望远站',ko:'망원역'}}];
 window.MATGIL_DATA={
   sample:true,
-  kakaoJsKey:'',
+  kakaoJsKey:'fc07be87a1abb0df43781e4f77641618',
   stay:STARTS[0],
   landmarks:STARTS.slice(1),
   restaurants:[
