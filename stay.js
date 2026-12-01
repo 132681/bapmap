@@ -106,6 +106,12 @@
   var BASE = 'https://132681.github.io/bapmap/';
   window.BapStay = {
     rr: rr, enAddr: enAddr, pack: pack, unpack: unpack, norm: norm,
+    // 통계용 숙소 코드: 좌표(소수 4자리)로 만든 짧은 기호. 이름을 바꿔도 같고, 코드로 주소를 알아낼 수 없음
+    code: function (lat, lng) {
+      var t = (+lat).toFixed(4) + ',' + (+lng).toFixed(4), h = 2166136261;
+      for (var i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); }
+      return 's-' + ('00000' + (h >>> 0).toString(36)).slice(-5);
+    },
     link: function (s, preview) { return BASE + '?s=' + pack(s) + (preview ? '&p=1' : ''); }
   };
 

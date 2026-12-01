@@ -271,9 +271,9 @@ textarea.tin{min-height:190px;font-size:14px;line-height:1.5;resize:vertical}
 @media(max-width:600px){.panel{padding:16px 16px 0}.item{grid-template-columns:36px minmax(0,1fr)}.dist{grid-column:2;text-align:left}.dist b{display:inline;margin-right:6px}}
 @media(prefers-reduced-motion:no-preference){.panel{animation:up .22s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.4}}}
 </style>
-<script src="data.js?v=20261201-5"></script>
-<script src="stay.js?v=20261201-5"></script>
-<script src="web.js?v=20261201-5"></script>
+<script src="data.js?v=20261201-6"></script>
+<script src="stay.js?v=20261201-6"></script>
+<script src="web.js?v=20261201-6"></script>
 </head>
 <body>
 <header class="wrap">
@@ -362,6 +362,11 @@ Object.assign(L.ja,{cvsH:'近くのコンビニ',cvs:'コンビニ',mCvs:'コン
 Object.assign(L.zh,{cvsH:'附近便利店',cvs:'便利店',mCvs:'便利店',mCvsS:'零食·交通卡·ATM',atCvs:'在便利店'});
 Object.assign(L.ko,{cvsH:'주변 편의점',cvs:'편의점',mCvs:'편의점',mCvsS:'간식 · 교통카드 · ATM',atCvs:'편의점에서'});
 Object.assign(L.tw,{cvsH:'附近便利商店',cvs:'便利商店',mCvs:'便利商店',mCvsS:'零食·交通卡·ATM',atCvs:'在便利商店'});
+Object.assign(L.en,{statCode:'Stats code for this stay'});
+Object.assign(L.ja,{statCode:'この宿の統計コード'});
+Object.assign(L.zh,{statCode:'此住处的统计代码'});
+Object.assign(L.ko,{statCode:'이 숙소의 통계 코드'});
+Object.assign(L.tw,{statCode:'此住處的統計代碼'});
 const LANGINFO={en:['English','English'],ja:['日本語','Japanese'],zh:['简体中文','Chinese (Simplified)'],tw:['繁體中文','Chinese (Traditional)'],ko:['한국어','Korean']};
 const LANGSOON=['ไทย','Tiếng Việt','Español','Français'];
 const PH_CVS=[
@@ -875,9 +880,14 @@ function openSlip(){
 const STAT_CODE=String(D.goatcounter||'').trim().toLowerCase();
 const STAT_ON=/^[a-z0-9][a-z0-9-]{1,48}$/.test(STAT_CODE)&&!/[?&]p=1\b/.test(location.search)&&!/^(localhost|127\.)/.test(location.hostname);
 const statSeen=new Set();
-function stat(path,once){
+const STAY_CODE=window.BapStay&&D.stay?BapStay.code(D.stay.lat,D.stay.lng):'';
+const INAPP=(()=>{const u=navigator.userAgent||'';return /MicroMessenger/i.test(u)?'WeChat':/KAKAOTALK/i.test(u)?'KakaoTalk':/Airbnb/i.test(u)?'Airbnb':/Line\//i.test(u)?'LINE':/WhatsApp/i.test(u)?'WhatsApp':/Instagram/i.test(u)?'Instagram':/FBAN|FBAV/i.test(u)?'Facebook':/NAVER\(inapp/i.test(u)?'Naver':''})();
+// 들어온 곳: 다른 사이트에서 왔으면 그 사이트 주소의 앞부분(https://www.airbnb.com)만, 없으면 앱 이름(WeChat 앱 등). 경로·?s= 는 보내지 않음
+function refSrc(){let r='';try{if(document.referrer){const o=new URL(document.referrer);if(o.hostname!==location.hostname)r=o.origin}}catch(e){}return r||(INAPP?INAPP+' app':'')}
+function stat(path,once,extra){
   if(!STAT_ON)return;if(once){if(statSeen.has(path))return;statSeen.add(path)}
-  try{const u=`https://${STAT_CODE}.goatcounter.com/count?p=${encodeURIComponent(path)}&t=${encodeURIComponent(path)}&e=${path.startsWith('/')?'false':'true'}&rnd=${Math.random().toString(36).slice(2,9)}`;
+  const x=extra?Object.entries(extra).filter(([,v])=>v!==''&&v!=null).map(([k,v])=>`&${k}=${encodeURIComponent(v)}`).join(''):'';
+  try{const u=`https://${STAT_CODE}.goatcounter.com/count?p=${encodeURIComponent(path)}&t=${encodeURIComponent(path)}&e=${path.startsWith('/')?'false':'true'}${x}&rnd=${Math.random().toString(36).slice(2,9)}`;
     if(!(navigator.sendBeacon&&navigator.sendBeacon(u)))new Image().src=u}catch(e){}
 }
 function setView(v){
@@ -1045,6 +1055,7 @@ function openShare(){
   <h3 class="sh3">${esc(T('msgH'))}</h3><textarea class="tin" id="shMsg" readonly aria-label="${esc(T('msgH'))}">${esc(guestMsg(s.name,link))}</textarea>
   <button class="ghost wide" id="shCopyMsg" type="button">${esc(T('copyMsg'))}</button>
   <h3 class="sh3">${esc(T('qrH'))}</h3><img class="qrimg" id="shQr" alt="QR">
+  <p class="note">${esc(T('statCode'))}: <b>${esc(BapStay.code(s.lat,s.lng))}</b> · goatcounter: stay-${esc(BapStay.code(s.lat,s.lng))}</p>
   <div style="height:24px"></div>`);
   loadQr().then(()=>{try{const q=qrcode(0,'M');q.addData(link);q.make();const im=$('shQr');if(im)im.src=q.createDataURL(6,2)}catch(e){}},()=>{const im=$('shQr');if(im)im.remove()});
 }
@@ -1105,7 +1116,8 @@ $('start').addEventListener('change',e=>{
 if(!APP&&window.claude&&window.claude.use){window.claude.use('tts').then(t=>{tts=t},()=>{})}
 if(!APP&&'speechSynthesis' in window){try{speechSynthesis.getVoices()}catch(e){}}
 setView('home');renderList();setCompassUI();
-stat(`/open/${lang}${D.customStay?'/link':''}`);
+stat(`/open/${lang}${D.customStay?'/link':''}`,false,{r:refSrc(),s:Math.round(screen.width||0)||''});
+if(STAY_CODE)stat('stay-'+STAY_CODE,true);
 let justSet=false;try{justSet=sessionStorage.getItem('bapmap-share')==='1';sessionStorage.removeItem('bapmap-share')}catch(e){}
 if(justSet)openShare();else if(FIRST)openLang(true);
 startCompass(false); // 안드로이드는 보통 바로 켜지고, 아이폰은 '방향' 버튼을 눌러야 켜짐

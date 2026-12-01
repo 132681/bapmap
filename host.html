@@ -61,9 +61,9 @@ ol.how{margin:10px 0 0;padding-left:1.3em;font-size:15px}ol.how li{margin:4px 0}
 .lt button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 #amsg{min-height:200px;margin-top:8px}
 </style>
-<script src="data.js?v=20261201-5"></script>
+<script src="data.js?v=20261201-6"></script>
 <script>window.BAPMAP_HOST=true</script>
-<script src="stay.js?v=20261201-5"></script>
+<script src="stay.js?v=20261201-6"></script>
 <script src="qrcode.js?v=1.4.4"></script>
 </head>
 <body>
@@ -113,6 +113,7 @@ ol.how{margin:10px 0 0;padding-left:1.3em;font-size:15px}ol.how li{margin:4px 0}
     <textarea id="msg"></textarea>
     <div class="btns"><button class="btn" id="copyMsg" type="button">문구 전체 복사</button></div>
 
+    <p class="hint" id="scode"></p>
     <div class="warn">🔒 링크에는 <b>숙소 주소</b>가 들어 있어요. 예약한 게스트에게만 보내 주세요.<br>현관 비밀번호나 와이파이 비밀번호는 링크에 넣지 않아요. 그런 정보는 에어비앤비 체크인 안내에 따로 적어 주세요.</div>
   </section>
 
@@ -283,6 +284,7 @@ function update(){
   if(!ready){$('link').textContent=st.lat==null?'주소를 검색해서 골라 주세요.':'숙소 이름을 넣어 주세요.';return}
   const s=B.norm(st),link=B.link(s);
   $('link').textContent=link;$('preview').href=B.link(s,true);
+  $('scode').innerHTML='통계 화면에서 이 숙소는 <b>stay-'+B.code(s.lat,s.lng)+'</b> 로 보여요 (숙소별 사용 게스트 수).';
   $('msg').value=message(link);aMsgs=msgs(link);showA();
   try{const png=qrPng(link);$('qrImg').src=png;$('qrSave').href=png;$('qrSave').download='bapmap-'+(st.name.replace(/[^\w가-힣-]+/g,'-').replace(/^-|-$/g,'')||'qr')+'.png'}catch(e){}
 }
