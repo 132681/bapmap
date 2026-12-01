@@ -23,7 +23,7 @@ window.MATGIL_DATA={
   kakaoJsKey:'3c7fa8ea1f7ff5a06a26f4e669fb40de',
   // 사용량 통계 (GoatCounter 사이트 코드, 예: 'bapmap'). 비워 두면 아무것도 보내지 않음.
   //   보내는 것: 화면·기능 이름과 언어뿐. 숙소 링크(?s=)·주소·위치는 보내지 않음
-  goatcounter:'',
+  goatcounter:'132681',
   stay:STARTS[0],
   // 숙소 찾기 화면에 크게 표시 (택시 기사에게 보여주는 주소). 공개 사이트라 링크를 아는 사람은 누구나 볼 수 있어요
   stayName:'Sh Stay',
