@@ -7,6 +7,7 @@
 //      카카오에서 찾은 일반 식당은 업종별 기본 메뉴판(index.html 의 GENERIC)으로 주문할 수 있습니다.
 //  - sights: 추천 관광지 (카카오 관광명소 검색 결과와 함께 표시)
 //  - sample: 샘플 데이터 안내 문구 표시 여부
+//  - goatcounter: 사용량 통계 사이트 코드 (goatcounter.com 에서 만든 이름). 비우면 통계 끔
 //  - kakaoJsKey: 카카오 디벨로퍼스의 'JavaScript 키' (REST 키 아님). 비워 두면 추천 장소만 표시
 //      키는 카카오 콘솔에 등록한 사이트 도메인에서만 작동합니다. (카카오맵 사용 설정 ON 필요)
 (function(){
@@ -20,6 +21,9 @@ const STARTS=[
 window.MATGIL_DATA={
   sample:false,
   kakaoJsKey:'3c7fa8ea1f7ff5a06a26f4e669fb40de',
+  // 사용량 통계 (GoatCounter 사이트 코드, 예: 'bapmap'). 비워 두면 아무것도 보내지 않음.
+  //   보내는 것: 화면·기능 이름과 언어뿐. 숙소 링크(?s=)·주소·위치는 보내지 않음
+  goatcounter:'',
   stay:STARTS[0],
   // 숙소 찾기 화면에 크게 표시 (택시 기사에게 보여주는 주소). 공개 사이트라 링크를 아는 사람은 누구나 볼 수 있어요
   stayName:'Sh Stay',

@@ -271,9 +271,9 @@ textarea.tin{min-height:190px;font-size:14px;line-height:1.5;resize:vertical}
 @media(max-width:600px){.panel{padding:16px 16px 0}.item{grid-template-columns:36px minmax(0,1fr)}.dist{grid-column:2;text-align:left}.dist b{display:inline;margin-right:6px}}
 @media(prefers-reduced-motion:no-preference){.panel{animation:up .22s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.4}}}
 </style>
-<script src="data.js?v=20261201-3"></script>
-<script src="stay.js?v=20261201-3"></script>
-<script src="web.js?v=20261201-3"></script>
+<script src="data.js?v=20261201-4"></script>
+<script src="stay.js?v=20261201-4"></script>
+<script src="web.js?v=20261201-4"></script>
 </head>
 <body>
 <header class="wrap">
@@ -818,6 +818,7 @@ let phraseList=PH_ORDER,liveSel=null;
 function homeEl(cls,onClick){const d=document.createElement('div');d.className=cls;d.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5L12 4l9 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v9.5h5v-5h3v5h5V10" fill="currentColor"/></svg><span></span>`;d.querySelector('span').textContent=STAY_NAME;
   if(onClick){d.setAttribute('role','button');d.addEventListener('click',e=>{e.stopPropagation();onClick()})}return d}
 function openStay(refresh){
+  if(!refresh)stat('go-stay');
   stopWatch();
   const s=D.stay,x={stay:true,ko:STAY_NAME,lat:s.lat,lng:s.lng};
   if(APP&&!refresh)locate(true); // 숙소 찾기는 항상 새 위치로
@@ -828,6 +829,7 @@ function openStay(refresh){
   detailMap(x);
 }
 function openPlace(i){
+  stat('place-'+tab);
   const r=curRows[i];if(!r)return;const {x,m}=r;
   if(x.live){
     phraseList=[[`${x.ko}까지 가 주세요.`,{en:T('taxi'),ja:T('taxi'),zh:T('taxi'),ko:T('taxi')}]].concat(x.kind==='FD6'?PH_POINT:x.kind==='CS2'?PH_CVS:[]);
@@ -867,7 +869,19 @@ function openSlip(){
   $('slip').classList.add('on');$('slip').scrollTop=0;overlay();
 }
 /* ---------- 화면 전환: 홈 · 맛집 · 관광 · 말하기 · 더보기 ---------- */
+/* ---------- 사용량 통계 (GoatCounter, 쿠키 없음) ----------
+   data.js 의 goatcounter 가 비어 있으면 아무것도 보내지 않음.
+   보내는 것: '/open/zh' 같은 화면·기능 이름뿐. 숙소 링크(?s=)·주소·좌표·이름은 절대 보내지 않음 */
+const STAT_CODE=String(D.goatcounter||'').trim().toLowerCase();
+const STAT_ON=/^[a-z0-9][a-z0-9-]{1,48}$/.test(STAT_CODE)&&!/[?&]p=1\b/.test(location.search)&&!/^(localhost|127\.)/.test(location.hostname);
+const statSeen=new Set();
+function stat(path,once){
+  if(!STAT_ON)return;if(once){if(statSeen.has(path))return;statSeen.add(path)}
+  try{const u=`https://${STAT_CODE}.goatcounter.com/count?p=${encodeURIComponent(path)}&t=${encodeURIComponent(path)}&e=${path.startsWith('/')?'false':'true'}&rnd=${Math.random().toString(36).slice(2,9)}`;
+    if(!(navigator.sendBeacon&&navigator.sendBeacon(u)))new Image().src=u}catch(e){}
+}
 function setView(v){
+  if(v!==view)stat('view-'+v,true);
   view=v;if(v==='food'||v==='sights'||v==='cvs'){tab=v;if(v!=='food')cat='all'}
   if(v==='cvs'&&!LIVE.CS2)searchCvs();
   $('vHome').classList.toggle('on',v==='home');$('vList').classList.toggle('on',v==='food'||v==='sights'||v==='cvs');
@@ -1001,6 +1015,7 @@ function stRev(){kReady().then(k=>{new k.maps.services.Geocoder().coord2Address(
   if(st!==k.maps.services.Status.OK||!d[0])return;const r=d[0];SS.addr=(r.road_address&&r.road_address.address_name)||r.address.address_name;SS.jibun=jibunOf(r.address);stShow()})})}
 function stShow(){const a=$('stAddr');if(!a||!SS)return;a.textContent=SS.addr||'…';$('stEn').textContent=SS.addr&&window.BapStay?BapStay.enAddr(SS.addr)+(SS.jibun?' · '+SS.jibun:''):''}
 function stSave(){
+  stat('host-saved');
   if(!SS||!window.BapStay)return;
   const s=BapStay.norm({name:($('stName').value||'').trim()||'My stay',lat:SS.lat,lng:SS.lng,addr:SS.addr,jibun:SS.jibun,en:''});if(!s)return;
   try{sessionStorage.setItem('bapmap-share','1')}catch(e){}
@@ -1021,6 +1036,7 @@ function copyText(text,btn){
   try{if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(done,fb);else fb()}catch(e){fb()}
 }
 function openShare(){
+  stat('host-share');
   const s=curStay();if(!s)return;stopWatch();const link=BapStay.link(s);
   openSheet(`<div class="ph"><div><h2>${esc(T('shareH'))}</h2><p>${esc(T('shareSub'))}</p></div><button class="x" data-close aria-label="Close">×</button></div>
   <div class="taxi"><span>${HOUSE_ICON.replace('<svg','<svg style="width:14px;height:14px;vertical-align:-2px"')} ${esc(s.name)}</span><b lang="ko">${esc(s.addr||'')}</b><small>${esc(D.stayAddrEn||'')}</small></div>
@@ -1035,7 +1051,7 @@ function openShare(){
 
 document.addEventListener('click',e=>{
   const t=e.target.closest('button,g[data-i]');if(!t)return;
-  if(t.dataset.l){lang=t.dataset.l;try{localStorage.setItem('mg-lang',lang)}catch(_){}renderChrome();renderList();if(view==='speak')renderSpeak();if(view==='more')renderMore();if($('langList')){openLang(langFirst);return}if($('qform'))openSearch();else if($('sheet').classList.contains('on')&&cur&&!$('panel').querySelector('.phr'))renderMenu();if($('slip').classList.contains('on'))openSlip();return}
+  if(t.dataset.l){stat('lang-'+t.dataset.l);lang=t.dataset.l;try{localStorage.setItem('mg-lang',lang)}catch(_){}renderChrome();renderList();if(view==='speak')renderSpeak();if(view==='more')renderMore();if($('langList')){openLang(langFirst);return}if($('qform'))openSearch();else if($('sheet').classList.contains('on')&&cur&&!$('panel').querySelector('.phr'))renderMenu();if($('slip').classList.contains('on'))openSlip();return}
   if(t.dataset.go){setView(t.dataset.go);return}
   if(t.hasAttribute('data-setstay')){openSetStay();return}
   if(t.hasAttribute('data-sharestay')){openShare();return}
@@ -1049,7 +1065,7 @@ document.addEventListener('click',e=>{
   if(t.hasAttribute('data-stay')){openStay();return}
   if(t.hasAttribute('data-search')){openSearch();return}
   if(t.dataset.near!==undefined){openNear(+t.dataset.near);return}
-  if(t.dataset.sp){const g=t.dataset.sp[0],i=+t.dataset.sp.slice(1),p=(g==='r'?PH_POINT:g==='c'?PH_CVS:spkGo())[i];if(p)speak(p[0],t);return}
+  if(t.dataset.sp){stat('speak-phrase-'+t.dataset.sp[0]);const g=t.dataset.sp[0],i=+t.dataset.sp.slice(1),p=(g==='r'?PH_POINT:g==='c'?PH_CVS:spkGo())[i];if(p)speak(p[0],t);return}
   if(t.id==='langBtn'||t.id==='langRow'){openLang(false);return}
   if(t.hasAttribute('data-langok')){try{localStorage.setItem('mg-lang',lang)}catch(_){}closeSheet();return}
   if(t.id==='lastOrder'){openSlip();return}
@@ -1063,7 +1079,7 @@ document.addEventListener('click',e=>{
   if(t.hasAttribute('data-closeslip')){closeSlip();return}
   if(t.hasAttribute('data-retry')){locate(true);if(DX&&DX.stay){const r=$('route');if(r)r.innerHTML=`<span>${esc(T('finding'))}</span>`}return}
   if(t.hasAttribute('data-install')){try{NB.installKoreanVoice()}catch(_){}return}
-  if(t.id==='goOrder'){openSlip();return}
+  if(t.id==='goOrder'){stat('order-card');openSlip();return}
   if(t.id==='followBtn'){toggleFollow();return}
   if(t.id==='locBtn'){goMyLocation();return}
   if(t.id==='homeBtn'){openStay();return}
@@ -1073,8 +1089,8 @@ document.addEventListener('click',e=>{
   if(t.id==='locBtn2'){if(DM){DM.setLevel(2);DM.panTo(LL(sel==='gps'&&gpsState==='ok'?GPS:start))}return}
   if(t.id==='compassBtn'){compassOn?stopCompass():startCompass(true);return}
   if(t.hasAttribute('data-generic')&&liveSel){stopWatch();const {x,m}=liveSel;cur={...x,id:'g'+x.id,menu:GENERIC[x.cat],generic:true};carts[cur.id]=carts[cur.id]||{};renderMenu(m);$('panel').scrollTop=0;return}
-  if(t.id==='sayBtn'){speak($('koSay').textContent,t);return}
-  if(t.dataset.p!==undefined){const p=phraseList[+t.dataset.p];if(p)speak(p[0],t);return}
+  if(t.id==='sayBtn'){stat('speak-order');speak($('koSay').textContent,t);return}
+  if(t.dataset.p!==undefined){const p=phraseList[+t.dataset.p];if(p){stat('speak-phrase');speak(p[0],t)}return}
 });
 $('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
 document.addEventListener('input',e=>{if(e.target.id==='stName'){const h=$('stHouse');if(h)h.textContent=e.target.value.trim()||'My stay'}});
@@ -1089,6 +1105,7 @@ $('start').addEventListener('change',e=>{
 if(!APP&&window.claude&&window.claude.use){window.claude.use('tts').then(t=>{tts=t},()=>{})}
 if(!APP&&'speechSynthesis' in window){try{speechSynthesis.getVoices()}catch(e){}}
 setView('home');renderList();setCompassUI();
+stat(`/open/${lang}${D.customStay?'/link':''}`);
 let justSet=false;try{justSet=sessionStorage.getItem('bapmap-share')==='1';sessionStorage.removeItem('bapmap-share')}catch(e){}
 if(justSet)openShare();else if(FIRST)openLang(true);
 startCompass(false); // 안드로이드는 보통 바로 켜지고, 아이폰은 '방향' 버튼을 눌러야 켜짐
